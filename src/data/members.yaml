@@ -202,7 +202,8 @@ groups:
       - { name: { zh: 朱越, en: Yue Zhu }, photo: images/members/zhuyue.jpg }
       - { name: { zh: 庄子建, en: Zijian Zhuang }, photo: images/members/zhuangzijian.jpg }
 
-# 毕业校友：2026-10-27 按研究生系统导出的《导师所带学生》名单整理（学籍状态为「毕业」；放弃入学、硕博连读的未列入），
+# 毕业校友：2026-10-27 按研究生系统导出的《导师所带学生》名单整理（学籍状态为「毕业」；放弃入学的未列入；
+# 硕博连读的同学中，邹亿仙 2026-12-01 按课题组要求列入，去向为成都读博），
 # 硕士毕业后留在组里读博的同学只列在「博士研究生」中。按入学年份从新到旧、同年按姓氏拼音排列
 #  - year：入学年份（年级），网页显示为「2023 级硕士」；degree：master / phd
 #  - gender：m / f，决定卡通头像（男 / 女），不填时显示中性头像；有照片时填 photo，会替换卡通头像
@@ -216,9 +217,10 @@ alumni:
   - { name: { zh: 王释龙, en: Shilong Wang }, degree: master, year: 2023, gender: m, now: { zh: 成都腾讯, en: "Tencent, Chengdu" }, photo: images/alumni/wangshilong.jpg }
   - { name: { zh: 谢联强, en: Lianqiang Xie }, degree: master, year: 2023, gender: m, now: { zh: 成都北森云计算, en: "Beisen, Chengdu" }, photo: images/alumni/xielianqiang.jpg }
   - { name: { zh: 张毓丁, en: Yuding Zhang }, degree: master, year: 2023, gender: m, now: { zh: 成都京东, en: "JD.com, Chengdu" }, photo: images/alumni/zhangyuding.jpg }
-  - { name: { zh: 丁桢炎, en: Zhenyan Ding }, degree: master, year: 2022, gender: m }
+  - { name: { zh: 邹亿仙, en: Yixian Zou }, degree: master, year: 2023, now: { zh: 成都读博, en: "PhD student, Chengdu" }, photo: images/alumni/zouyixian.jpg }
+  - { name: { zh: 丁桢炎, en: Zhenyan Ding }, degree: master, year: 2022, gender: m, now: { zh: 北京快手, en: "Kuaishou, Beijing" }, photo: images/alumni/dingzhenyan.jpg }
   - { name: { zh: 韩竞丹, en: Jingdan Han }, degree: master, year: 2022, gender: f }
-  - { name: { zh: 刘佳昕, en: Jiaxin Liu }, degree: master, year: 2022, gender: f }
+  - { name: { zh: 刘佳昕, en: Jiaxin Liu }, degree: master, year: 2022, gender: f, now: { zh: 上海中国农业银行, en: "Agricultural Bank of China, Shanghai" }, photo: images/alumni/liujiaxin.jpg }
   - { name: { zh: 周鑫, en: Xin Zhou }, degree: master, year: 2022, gender: m, now: { zh: 深圳智元, en: "Zhiyuan, Shenzhen" }, photo: images/alumni/zhouxin.jpg }
   - { name: { zh: 刘旭航, en: Xuhang Liu }, degree: master, year: 2021, gender: m }
   - { name: { zh: 徐宇航, en: Yuhang Xu }, degree: master, year: 2021, gender: m }
