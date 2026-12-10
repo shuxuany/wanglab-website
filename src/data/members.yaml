@@ -203,7 +203,7 @@ groups:
       - { name: { zh: 庄子建, en: Zijian Zhuang }, photo: images/members/zhuangzijian.jpg }
 
 # 毕业校友：2026-10-27 按研究生系统导出的《导师所带学生》名单整理（学籍状态为「毕业」；放弃入学的未列入；
-# 硕博连读的同学中，邹亿仙 2026-12-01 按课题组要求列入，去向为成都读博），
+# 硕博连读的邹亿仙（2026-12-01）、孙铁成（2026-12-10）按课题组要求列入），
 # 硕士毕业后留在组里读博的同学只列在「博士研究生」中。按入学年份从新到旧、同年按姓氏拼音排列
 #  - year：入学年份（年级），网页显示为「2023 级硕士」；degree：master / phd
 #  - gender：m / f，决定卡通头像（男 / 女），不填时显示中性头像；有照片时填 photo，会替换卡通头像
@@ -244,5 +244,6 @@ alumni:
   - { name: { zh: 周阳, en: Yang Zhou }, degree: master, year: 2015, gender: m }
   - { name: { zh: 柏祁林, en: Qilin Bai }, degree: master, year: 2014, gender: m }
   - { name: { zh: 韩明燕, en: Mingyan Han }, degree: master, year: 2014, gender: f }
+  - { name: { zh: 孙铁成, en: Tiecheng Sun }, degree: master, year: 2014, now: { zh: 广东超维动力, en: "Kinetix AI, Guangdong" }, photo: images/alumni/suntiecheng.jpg }
   - { name: { zh: 蒋妍, en: Yan Jiang }, degree: master, year: 2013, gender: f }
   - { name: { zh: 倪霄龙, en: Xiaolong Ni }, degree: master, year: 2013, gender: m }
