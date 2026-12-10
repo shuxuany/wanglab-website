@@ -234,7 +234,7 @@ alumni:
   - { name: { zh: 刘怡君, en: Yijun Liu }, degree: master, year: 2019, gender: f }
   - { name: { zh: 曾浩, en: Hao Zeng }, degree: master, year: 2019, gender: m }
   - { name: { zh: 曾仪, en: Yi Zeng }, degree: master, year: 2019, gender: f }
-  - { name: { zh: 何庆东, en: Qingdong He }, degree: master, year: 2018, gender: m }
+  - { name: { zh: 何庆东, en: Qingdong He }, degree: master, year: 2018, gender: m, now: { zh: 上海腾讯优图实验室, en: "Tencent YouTu Lab, Shanghai" }, photo: images/alumni/heqingdong.jpg }
   - { name: { zh: 赵德明, en: Deming Zhao }, degree: master, year: 2018, gender: m }
   - { name: { zh: 蓝先迪, en: Xiandi Lan }, degree: master, year: 2017, gender: m }
   - { name: { zh: 吕侠, en: Xia Lv }, aliases: [Xia Lyu], degree: master, year: 2017, gender: m, now: { zh: 北京字节跳动, en: "ByteDance, Beijing" }, photo: images/alumni/lvxia.jpg }
