@@ -231,7 +231,7 @@ alumni:
   - { name: { zh: 奚伟航, en: Weihang Xi }, degree: master, year: 2020, gender: m }
   - { name: { zh: 胥鹏, en: Peng Xu }, degree: master, year: 2020, gender: m, now: { zh: 成都华为研究所, en: "Huawei Research Institute, Chengdu" }, photo: images/alumni/xupeng.jpg }
   - { name: { zh: 李开恒, en: Kaiheng Li }, degree: master, year: 2019, gender: m, now: { zh: 成都京东, en: "JD.com, Chengdu" }, photo: images/alumni/likaiheng.jpg }
-  - { name: { zh: 刘怡君, en: Yijun Liu }, degree: master, year: 2019, gender: f, now: { zh: 哈工大博士, en: "PhD, Harbin Institute of Technology" } }
+  - { name: { zh: 刘怡君, en: Yijun Liu }, degree: master, year: 2019, gender: f, now: { zh: 哈工大博士, en: "PhD, Harbin Institute of Technology" }, photo: images/alumni/liuyijun.jpg }
   - { name: { zh: 曾浩, en: Hao Zeng }, degree: master, year: 2019, gender: m }
   - { name: { zh: 曾仪, en: Yi Zeng }, degree: master, year: 2019, gender: f }
   - { name: { zh: 何庆东, en: Qingdong He }, degree: master, year: 2018, gender: m, now: { zh: 上海腾讯优图实验室, en: "Tencent YouTu Lab, Shanghai" }, photo: images/alumni/heqingdong.jpg }
