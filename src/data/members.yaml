@@ -219,18 +219,18 @@ alumni:
   - { name: { zh: 张毓丁, en: Yuding Zhang }, degree: master, year: 2023, gender: m, now: { zh: 成都京东, en: "JD.com, Chengdu" }, photo: images/alumni/zhangyuding.jpg }
   - { name: { zh: 邹亿仙, en: Yixian Zou }, degree: master, year: 2023, now: { zh: 成都读博, en: "PhD student, Chengdu" }, photo: images/alumni/zouyixian.jpg }
   - { name: { zh: 丁桢炎, en: Zhenyan Ding }, degree: master, year: 2022, gender: m, now: { zh: 北京快手, en: "Kuaishou, Beijing" }, photo: images/alumni/dingzhenyan.jpg }
-  - { name: { zh: 韩竞丹, en: Jingdan Han }, degree: master, year: 2022, gender: f }
+  - { name: { zh: 韩竞丹, en: Jingdan Han }, degree: master, year: 2022, gender: f, now: { zh: 南京南瑞信通, en: "NARI ICT, Nanjing" }, photo: images/alumni/hanjingdan.jpg }
   - { name: { zh: 刘佳昕, en: Jiaxin Liu }, degree: master, year: 2022, gender: f, now: { zh: 上海中国农业银行, en: "Agricultural Bank of China, Shanghai" }, photo: images/alumni/liujiaxin.jpg }
   - { name: { zh: 周鑫, en: Xin Zhou }, degree: master, year: 2022, gender: m, now: { zh: 深圳智元, en: "Zhiyuan, Shenzhen" }, photo: images/alumni/zhouxin.jpg }
   - { name: { zh: 刘旭航, en: Xuhang Liu }, degree: master, year: 2021, gender: m }
-  - { name: { zh: 徐宇航, en: Yuhang Xu }, degree: master, year: 2021, gender: m }
-  - { name: { zh: 朱许, en: Xu Zhu }, degree: master, year: 2021, gender: m }
+  - { name: { zh: 徐宇航, en: Yuhang Xu }, degree: master, year: 2021, gender: m, now: { zh: 上海华为, en: "Huawei, Shanghai" }, photo: images/alumni/xuyuhang.jpg }
+  - { name: { zh: 朱许, en: Xu Zhu }, degree: master, year: 2021, gender: m, now: { zh: 成都沃飞长空, en: "Aerofugia, Chengdu" }, photo: images/alumni/zhuxu.jpg }
   - { name: { zh: 冯妤婕, en: Yujie Feng }, degree: master, year: 2020, gender: f }
-  - { name: { zh: 彭大伟, en: Dawei Peng }, degree: master, year: 2020, gender: m }
+  - { name: { zh: 彭大伟, en: Dawei Peng }, degree: master, year: 2020, gender: m, now: { zh: 广东, en: Guangdong }, photo: images/alumni/pengdawei.jpg }
   - { name: { zh: 商勇彬, en: Yongbin Shang }, degree: master, year: 2020, gender: m }
   - { name: { zh: 奚伟航, en: Weihang Xi }, degree: master, year: 2020, gender: m }
   - { name: { zh: 胥鹏, en: Peng Xu }, degree: master, year: 2020, gender: m }
-  - { name: { zh: 李开恒, en: Kaiheng Li }, degree: master, year: 2019, gender: m }
+  - { name: { zh: 李开恒, en: Kaiheng Li }, degree: master, year: 2019, gender: m, now: { zh: 成都京东, en: "JD.com, Chengdu" }, photo: images/alumni/likaiheng.jpg }
   - { name: { zh: 刘怡君, en: Yijun Liu }, degree: master, year: 2019, gender: f }
   - { name: { zh: 曾浩, en: Hao Zeng }, degree: master, year: 2019, gender: m }
   - { name: { zh: 曾仪, en: Yi Zeng }, degree: master, year: 2019, gender: f }
