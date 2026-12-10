@@ -229,7 +229,7 @@ alumni:
   - { name: { zh: 彭大伟, en: Dawei Peng }, degree: master, year: 2020, gender: m, now: { zh: 广东, en: Guangdong }, photo: images/alumni/pengdawei.jpg }
   - { name: { zh: 商勇彬, en: Yongbin Shang }, degree: master, year: 2020, gender: m }
   - { name: { zh: 奚伟航, en: Weihang Xi }, degree: master, year: 2020, gender: m }
-  - { name: { zh: 胥鹏, en: Peng Xu }, degree: master, year: 2020, gender: m }
+  - { name: { zh: 胥鹏, en: Peng Xu }, degree: master, year: 2020, gender: m, now: { zh: 成都华为研究所, en: "Huawei Research Institute, Chengdu" }, photo: images/alumni/xupeng.jpg }
   - { name: { zh: 李开恒, en: Kaiheng Li }, degree: master, year: 2019, gender: m, now: { zh: 成都京东, en: "JD.com, Chengdu" }, photo: images/alumni/likaiheng.jpg }
   - { name: { zh: 刘怡君, en: Yijun Liu }, degree: master, year: 2019, gender: f }
   - { name: { zh: 曾浩, en: Hao Zeng }, degree: master, year: 2019, gender: m }
