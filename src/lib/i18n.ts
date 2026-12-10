@@ -72,7 +72,7 @@ export const ui = {
       joinShort: '课题组长期招收博士、硕士研究生和本科生，欢迎对人工智能充满热情的你加入。',
       joinBtn: '查看招生信息',
     },
-    research: { title: '研究方向', related: '相关论文', more: '查看全部论文' },
+    research: { title: '研究方向' },
     people: {
       title: '团队成员',
       pi: '课题组负责人',
@@ -290,7 +290,7 @@ export const ui = {
       joinShort: "We are always recruiting Ph.D., Master's and undergraduate students who are passionate about AI.",
       joinBtn: 'Open positions',
     },
-    research: { title: 'Research', related: 'Related publications', more: 'All publications' },
+    research: { title: 'Research' },
     people: {
       title: 'People',
       pi: 'Principal Investigator',

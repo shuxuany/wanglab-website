@@ -2052,51 +2052,6 @@ a.cite-title:hover {
   transform: scale(1.04);
 }
 
-.related {
-  margin-top: 26px;
-  padding: 18px 22px;
-  border-radius: 12px;
-  background: var(--bg-soft);
-}
-
-.related h3 {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
-.related ul {
-  margin: 4px 0 14px;
-  padding: 0;
-  list-style: none;
-}
-
-.related li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  margin-top: 9px;
-  font-size: 14.5px;
-  line-height: 1.55;
-}
-
-.related a {
-  color: var(--text);
-  transition: color 0.2s;
-}
-
-.related a:hover {
-  color: var(--blue);
-}
-
-.related-year {
-  font-size: 13px;
-  color: var(--text-3);
-}
-
 @media (max-width: 860px) {
   .dir-block {
     padding: 22px 18px;

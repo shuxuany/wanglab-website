@@ -41,7 +41,7 @@ export interface Publication {
   url?: string;
   pdf?: string;
   code?: string;
-  /** 可选：「研究方向」页「相关论文」列表用的研究方向 id */
+  /** 可选，只用于首页轮播的论文：研究方向 id，决定该页的点缀颜色 */
   direction?: string;
   /** 大类：categories.yaml 中的 id，按论文实际内容划分，用于论文页的分类筛选 */
   category?: string;
@@ -351,16 +351,6 @@ export function categoryColor(id?: string): string {
 /** 这些条目用到的分类（按 categories.yaml 的顺序），用于分类筛选按钮 */
 export function categoriesOf(items: { category?: string }[]) {
   return categories.filter((c) => items.some((p) => p.category === c.id));
-}
-
-/** 某个方向下发表过的代表性期刊/会议简称 */
-export function directionVenues(id: string, max = 4): string[] {
-  const seen: string[] = [];
-  for (const p of publications) {
-    if (p.direction !== id || !p.short || p.short === 'arXiv' || seen.includes(p.short)) continue;
-    seen.push(p.short);
-  }
-  return seen.slice(0, max);
 }
 
 // ---------- 头像 ----------
