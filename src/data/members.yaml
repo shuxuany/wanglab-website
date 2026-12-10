@@ -238,7 +238,7 @@ alumni:
   - { name: { zh: 赵德明, en: Deming Zhao }, degree: master, year: 2018, gender: m }
   - { name: { zh: 蓝先迪, en: Xiandi Lan }, degree: master, year: 2017, gender: m }
   - { name: { zh: 吕侠, en: Xia Lv }, aliases: [Xia Lyu], degree: master, year: 2017, gender: m, now: { zh: 北京字节跳动, en: "ByteDance, Beijing" }, photo: images/alumni/lvxia.jpg }
-  - { name: { zh: 曾凡伟, en: Fanwei Zeng }, degree: master, year: 2017, gender: m }
+  - { name: { zh: 曾凡伟, en: Fanwei Zeng }, degree: master, year: 2017, gender: m, now: { zh: 杭州蚂蚁集团, en: "Ant Group, Hangzhou" }, photo: images/alumni/zengfanwei.jpg }
   - { name: { zh: 张翔, en: Xiang Zhang }, degree: master, year: 2017, gender: m }
   - { name: { zh: 马姗姗, en: Shanshan Ma }, degree: master, year: 2015, gender: f }
   - { name: { zh: 周阳, en: Yang Zhou }, degree: master, year: 2015, gender: m }
