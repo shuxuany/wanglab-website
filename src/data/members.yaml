@@ -232,17 +232,17 @@ alumni:
   - { name: { zh: 胥鹏, en: Peng Xu }, degree: master, year: 2020, gender: m, now: { zh: 成都华为研究所, en: "Huawei Research Institute, Chengdu" }, photo: images/alumni/xupeng.jpg }
   - { name: { zh: 李开恒, en: Kaiheng Li }, degree: master, year: 2019, gender: m, now: { zh: 成都京东, en: "JD.com, Chengdu" }, photo: images/alumni/likaiheng.jpg }
   - { name: { zh: 刘怡君, en: Yijun Liu }, degree: master, year: 2019, gender: f, now: { zh: 哈工大博士, en: "PhD, Harbin Institute of Technology" }, photo: images/alumni/liuyijun.jpg }
-  - { name: { zh: 曾浩, en: Hao Zeng }, degree: master, year: 2019, gender: m }
+  - { name: { zh: 曾浩, en: Hao Zeng }, degree: master, year: 2019, gender: m, now: { zh: 成都 Manulife, en: "Manulife, Chengdu" }, photo: images/alumni/zenghao.jpg }
   - { name: { zh: 曾仪, en: Yi Zeng }, degree: master, year: 2019, gender: f }
   - { name: { zh: 何庆东, en: Qingdong He }, degree: master, year: 2018, gender: m, now: { zh: 上海腾讯优图实验室, en: "Tencent YouTu Lab, Shanghai" }, photo: images/alumni/heqingdong.jpg }
-  - { name: { zh: 赵德明, en: Deming Zhao }, degree: master, year: 2018, gender: m }
+  - { name: { zh: 赵德明, en: Deming Zhao }, degree: master, year: 2018, gender: m, now: { zh: 北京寒武纪, en: "Cambricon, Beijing" }, photo: images/alumni/zhaodeming.jpg }
   - { name: { zh: 蓝先迪, en: Xiandi Lan }, degree: master, year: 2017, gender: m }
   - { name: { zh: 吕侠, en: Xia Lv }, aliases: [Xia Lyu], degree: master, year: 2017, gender: m, now: { zh: 北京字节跳动, en: "ByteDance, Beijing" }, photo: images/alumni/lvxia.jpg }
   - { name: { zh: 曾凡伟, en: Fanwei Zeng }, degree: master, year: 2017, gender: m, now: { zh: 杭州蚂蚁集团, en: "Ant Group, Hangzhou" }, photo: images/alumni/zengfanwei.jpg }
   - { name: { zh: 张翔, en: Xiang Zhang }, degree: master, year: 2017, gender: m }
   - { name: { zh: 马姗姗, en: Shanshan Ma }, degree: master, year: 2015, gender: f }
   - { name: { zh: 周阳, en: Yang Zhou }, degree: master, year: 2015, gender: m }
-  - { name: { zh: 柏祁林, en: Qilin Bai }, degree: master, year: 2014, gender: m, now: { zh: 杭州字节跳动, en: "ByteDance, Hangzhou" } }
+  - { name: { zh: 柏祁林, en: Qilin Bai }, degree: master, year: 2014, gender: m, now: { zh: 杭州字节跳动 AI Infra, en: "ByteDance AI Infra, Hangzhou" }, photo: images/alumni/baiqilin.jpg }
   - { name: { zh: 韩明燕, en: Mingyan Han }, degree: master, year: 2014, gender: f }
   - { name: { zh: 孙铁成, en: Tiecheng Sun }, degree: master, year: 2014, now: { zh: 广东超维动力, en: "Kinetix AI, Guangdong" }, photo: images/alumni/suntiecheng.jpg }
   - { name: { zh: 蒋妍, en: Yan Jiang }, degree: master, year: 2013, gender: f, now: { zh: 杭州, en: Hangzhou }, photo: images/alumni/jiangyan.jpg }
