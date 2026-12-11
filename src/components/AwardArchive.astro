@@ -2,7 +2,7 @@
 // 学生获奖「三维档案阵列」
 // 交互参考《明日方舟》特别映像「莱茵生命：访问」中的档案终端：象牙色档案卡排成阵列，随鼠标位置起伏，
 // 选中的奖状抬起成为波峰并在旁边显示奖项名称。只借鉴交互与排版气质，未使用原作的名称、标志、模型和素材。
-// - 不同等级排成不同横排（国际级在最后一排，依次到院级在最前排）；左上角统计各等级数量
+// - 不同等级排成不同横排（国际级在最后一排，依次到院级在最前排）；左上角列出有哪些等级（不显示数量）
 // - 右上角展示 featured 的高等级奖状，无人操作时自动轮播
 // - 不显示获奖人姓名；证书照片上的姓名已遮挡；印有我校全称的证书显示为文字卡片
 // - 三维场景见 src/scripts/award-archive-scene.ts；不支持 WebGL 时显示下方列表
@@ -43,7 +43,6 @@ const featured = data.filter((d) => d.featured);
 const first = featured.find((d) => d.image) ?? featured[0] ?? data[0];
 const firstRow = rows[first.row];
 const pad = (k: number) => String(k).padStart(2, '0');
-const maxCount = Math.max(...rows.map((r) => r.items.length));
 const payload = {
   lang,
   start: data.indexOf(first),
@@ -70,7 +69,6 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
           <span class="rl-lane" data-rl-lane={i}>
             <b>{pad(i + 1)}</b>
             {au.levels[r.id]}
-            <i>{pad(r.items.length)}</i>
           </span>
         ))
       }
@@ -107,22 +105,11 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
                 {au.levels[r.id]}
                 {lang === 'zh' && <i>{au.levelsEn[r.id]}</i>}
               </span>
-              <span class="rl-stat-bar" style={`--w:${(r.items.length / maxCount).toFixed(3)}`} aria-hidden="true">
-                <i />
-              </span>
-              <b class="rl-stat-num">{pad(r.items.length)}</b>
             </button>
           </li>
         ))
       }
     </ol>
-    <p class="rl-total">
-      <span>
-        {ar.total}
-        {lang === 'zh' && <i>Total</i>}
-      </span>
-      <b>{pad(data.length)}</b>
-    </p>
   </div>
 
   <div class="rl-feat">
@@ -207,10 +194,7 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
     {
       rows.map((r) => (
         <section>
-          <h3>
-            {au.levels[r.id]}
-            <span>{r.items.length}</span>
-          </h3>
+          <h3>{au.levels[r.id]}</h3>
           <ul>
             {r.items.map((a) => (
               <li>

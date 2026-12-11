@@ -1,7 +1,7 @@
 /* ==========================================================
    学生获奖「三维档案阵列」
    暖灰白底、近黑正文、细线分隔与紧凑排字，琥珀色为选中信号
-   桌面端：说明文字叠在三维画面上；手机端：画面在上，说明、统计依次排在下方
+   桌面端：说明文字叠在三维画面上；手机端：画面在上，说明、等级依次排在下方
    ========================================================== */
 
 .rl {
@@ -165,11 +165,6 @@
   color: var(--rl-ink);
 }
 
-.rl-lane i {
-  font-style: normal;
-  color: var(--rl-ink-3);
-}
-
 .rl-lane.is-active,
 .rl-lane.is-active b {
   color: var(--rl-amber);
@@ -290,11 +285,11 @@
   color: var(--rl-ink-3);
 }
 
-/* 左上：各等级数量 */
+/* 左上：有哪些等级（不显示数量） */
 .rl-stats {
   left: var(--rl-pad);
   top: clamp(150px, 19vh, 188px);
-  width: 262px;
+  width: 180px;
 }
 
 .rl-stats ol {
@@ -306,7 +301,7 @@
 
 .rl-stat {
   display: grid;
-  grid-template-columns: 24px 1fr 58px 34px;
+  grid-template-columns: 24px 1fr;
   align-items: center;
   gap: 10px;
   width: 100%;
@@ -328,6 +323,7 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
+  transition: color 0.3s;
 }
 
 .rl-stat-name i {
@@ -340,57 +336,10 @@
   color: var(--rl-ink-3);
 }
 
-.rl-stat-bar {
-  position: relative;
-  height: 2px;
-  background: var(--rl-line-2);
-}
-
-.rl-stat-bar i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(var(--w) * 100%);
-  background: var(--rl-ink);
-  transition: background 0.3s;
-}
-
-.rl-stat-num {
-  font: 700 22px/1 var(--font-display);
-  text-align: right;
-}
-
 .rl-stat:hover .rl-stat-no,
 .rl-stat.is-active .rl-stat-no,
-.rl-stat.is-active .rl-stat-num {
+.rl-stat.is-active .rl-stat-name {
   color: var(--rl-amber);
-}
-
-.rl-stat:hover .rl-stat-bar i,
-.rl-stat.is-active .rl-stat-bar i {
-  background: var(--rl-amber-2);
-}
-
-.rl-total {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-top: 10px;
-  font: 600 11px/1.4 var(--font-display);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--rl-ink-2);
-}
-
-.rl-total i {
-  margin-left: 8px;
-  font-style: normal;
-  color: var(--rl-ink-3);
-}
-
-.rl-total b {
-  font: 700 30px/1 var(--font-display);
-  letter-spacing: 0.02em;
-  color: var(--rl-ink);
 }
 
 /* 右上：高等级奖状 */
@@ -778,15 +727,11 @@ html:not(.js) .rl-fallback {
 }
 
 .rl-fallback h3 {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--rl-line);
   font-size: 16px;
 }
 
-.rl-fallback h3 span,
 .rl-fallback li span {
   font-size: 12px;
   color: var(--rl-ink-3);
@@ -815,10 +760,6 @@ html:not(.js) .rl-fallback {
 
   .rl-feat {
     width: 250px;
-  }
-
-  .rl-stats {
-    width: 232px;
   }
 
   .rl-info {

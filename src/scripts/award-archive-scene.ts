@@ -456,7 +456,7 @@ export function mount(root: HTMLElement) {
       u0 = Math.min(u0, b);
       u1 = Math.max(u1, b);
     }
-    // 画面中留给阵列的区域（NDC）：桌面左侧放统计、右侧放档案信息，手机端全幅
+    // 画面中留给阵列的区域（NDC）：桌面左侧放等级列表、右侧放档案信息，手机端全幅
     const infoW = narrow ? 0 : info.offsetWidth + 40;
     const winR = Math.min(0.5, 1 - (2 * infoW) / stageW);
     const win = narrow ? { l: -0.9, r: 0.9, b: -0.86, t: 0.8 } : { l: -0.5, r: winR, b: -0.7, t: 0.5 };
@@ -844,7 +844,7 @@ export function mount(root: HTMLElement) {
     const s = slots[itemSlot[sel]];
     slabs.getMatrixAt(itemSlot[sel], m4);
     const a = project(anchor.set(T / 2, H / 2, -W / 2).applyMatrix4(m4));
-    // 标签不压住右侧的档案信息栏和左侧的统计栏：右边放不下改到奖状左侧，两边都窄时缩短标签（名称省略）
+    // 标签不压住右侧的档案信息栏和左侧的等级列表：右边放不下改到奖状左侧，两边都窄时缩短标签（名称省略）
     const limit = infoLeft - 18;
     const b = project(anchor.set(T / 2, H / 2, W / 2).applyMatrix4(m4));
     const roomR = limit - (a.x + 30);

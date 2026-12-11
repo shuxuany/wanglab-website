@@ -63,7 +63,7 @@
   category: teaching
 
 # ---------------- 学生获奖（2026-10-22 按「课题组图片/奖状」更新）
-#  获奖证书页顶部的「三维档案阵列」展示这一部分：不同等级排成不同横排，左上角统计各等级数量
+#  获奖证书页顶部的「三维档案阵列」展示这一部分：不同等级排成不同横排，左上角列出有哪些等级（不显示数量）
 #  - level 等级：international 国际级 / national 国家级 / provincial 省部级 / industry 企业竞赛 / university 校级 / school 院级
 #  - kind 类别：competition 竞赛 / scholarship 奖学金 / honor 荣誉称号 / thesis 学位论文
 #  - featured: true 的奖项在阵列右上角「高等级奖状」中展示，无人操作时自动轮播
@@ -122,13 +122,6 @@
   image: images/awards/national-scholarship-2023.jpg
   featured: true
 
-- title: { zh: 2025 届浙江省优秀毕业生, en: "Outstanding Graduate of Zhejiang Province, Class of 2025" }
-  issuer: { zh: 浙江省教育厅, en: Zhejiang Provincial Department of Education }
-  date: 2025-02
-  category: student
-  level: provincial
-  kind: honor
-
 - title: { zh: 2024 届四川省优秀大学毕业生, en: "Outstanding Graduate of Sichuan Province, Class of 2024" }
   issuer: { zh: 四川省教育厅, en: Sichuan Provincial Department of Education }
   date: 2024-05
@@ -137,22 +130,6 @@
   kind: honor
   image: images/awards/sichuan-graduate-2024.jpg
   featured: true
-
-- title: { zh: 2022–2023 学年浙江省政府奖学金, en: "Zhejiang Provincial Government Scholarship, 2022–2023" }
-  issuer: { zh: 浙江省教育厅, en: Zhejiang Provincial Department of Education }
-  date: 2023-12
-  category: student
-  level: provincial
-  kind: scholarship
-  image: images/awards/zj-scholarship-2023.jpg
-
-- title: { zh: 2021–2022 学年浙江省政府奖学金, en: "Zhejiang Provincial Government Scholarship, 2021–2022" }
-  issuer: { zh: 浙江省教育厅, en: Zhejiang Provincial Department of Education }
-  date: 2022-12
-  category: student
-  level: provincial
-  kind: scholarship
-  image: images/awards/zj-scholarship-2022.jpg
 
 - title: { zh: 第十三届中兴捧月全球精英挑战赛“神算师”算法赛 决赛优胜奖, en: "Finals Excellence Award, 13th ZTE Global Elite Challenge (Algorithm Track)" }
   issuer: { zh: 中兴通讯人力资源部, en: ZTE Corporation }

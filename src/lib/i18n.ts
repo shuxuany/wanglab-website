@@ -121,8 +121,7 @@ export const ui = {
       kinds: { competition: '竞赛', scholarship: '奖学金', honor: '荣誉称号', thesis: '学位论文' },
       archive: {
         brand: '学生获奖档案',
-        stats: '等级统计',
-        total: '合计',
+        stats: '获奖等级',
         featured: '高等级奖状',
         path: '学生获奖',
         open: '查看证书',
@@ -340,7 +339,6 @@ export const ui = {
       archive: {
         brand: 'Student Award Archive',
         stats: 'Level index',
-        total: 'Total',
         featured: 'Top awards',
         path: 'Student awards',
         open: 'View certificate',
