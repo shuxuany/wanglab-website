@@ -1,7 +1,9 @@
-// 课题组论文清单（JSON），供课题组门户 VCID-Balynx 的「我的成果奖项」按人自动归类论文。
-// 只包含网站上已经公开展示的论文；专利以门户台账为准，获奖由同学在门户里自己登记，都不在这里输出。
+// 课题组成果清单（JSON），供课题组门户 VCID-Balynx 的「我的成果奖项」自动归类论文和科研项目。
+// 只包含网站上已经公开展示的内容（项目不含经费）；专利以门户台账为准，获奖由同学在门户里自己登记，都不在这里输出。
 // owners：按 members.yaml 的中英文名和 aliases 认出的课题组成员中文名（在读成员和毕业校友）。
-import { publications, pi, currentPeople, alumni, splitAuthor, t } from '../lib/site';
+import { publications, projects, pi, currentPeople, alumni, splitAuthor, t } from '../lib/site';
+
+const LEVEL: Record<string, string> = { national: '国家级', provincial: '省部级', municipal: '市级', university: '校级', industry: '横向' };
 
 function zhName(p: any): string {
   const n = p?.name;
@@ -26,6 +28,15 @@ export function GET() {
       members: (p.authors ?? []).join(', '), owners, doi: p.doi ?? '',
     };
   });
-  const body = { generated: new Date().toISOString().slice(0, 10), papers };
+  // 科研项目都是王老师主持或参与的，归在王老师名下（门户里管理员「全体」和导师能看到）
+  const piZh = zhName(pi);
+  const projectList = projects.map((p: any) => ({
+    title: t(p.title, 'zh'), org: t(p.type, 'zh'),
+    level: [LEVEL[p.level] ?? '', p.number ? '编号 ' + p.number : ''].filter(Boolean).join(' · '),
+    date: p.start + (p.end && p.end !== p.start ? '–' + p.end : ''),
+    members: piZh + (p.role === 'lead' ? '（主持）' : '（参与）'),
+    owners: [piZh],
+  }));
+  const body = { generated: new Date().toISOString().slice(0, 10), papers, projects: projectList };
   return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }
