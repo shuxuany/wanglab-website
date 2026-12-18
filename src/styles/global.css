@@ -2735,17 +2735,6 @@ a.cite-title:hover {
   background: #fff7f2;
 }
 
-/* 窄一些的电脑屏幕只留图标（鼠标移上去显示全名），免得把 EN 挤出去 */
-@media (max-width: 1199px) {
-  .navbar .portal-chip {
-    padding: 3px;
-  }
-
-  .navbar .portal-chip span {
-    display: none;
-  }
-}
-
 @media (max-width: 960px) {
   .navbar .portal-chip {
     display: none;

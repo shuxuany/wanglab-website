@@ -35,8 +35,8 @@ university: {}
 ledger_portal:
   url: https://www.u3808424.nyat.app:48991
   icon: images/brand/balynx.svg
-  label: { zh: 本组成员登录 Balynx 入口, en: Lab members · Balynx sign-in }
-  short: { zh: 本组成员登录 Balynx 入口, en: Balynx sign-in }   # 电脑端导航栏里显示的名字（太长挤不下时可改短）
+  label: { zh: 登录, en: Sign in }
+  short: { zh: 登录, en: Sign in }   # 电脑端导航栏里显示的名字
 
 # 刊头大标题下方的英文名
 lab_en: Visual Computing and Intelligent Decision Lab
