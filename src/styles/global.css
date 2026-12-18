@@ -2707,6 +2707,51 @@ a.cite-title:hover {
   }
 }
 
+/* 电脑端导航栏右侧（EN 旁）：Balynx 图标 + 「成员登录」；窄屏改由三横线菜单里的 .nav-portal 显示 */
+.navbar .portal-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding: 3px 12px 3px 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--blue-deep);
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.navbar .portal-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.navbar .portal-chip:hover {
+  border-color: var(--orange);
+  background: #fff7f2;
+}
+
+/* 窄一些的电脑屏幕只留图标（鼠标移上去显示全名），免得把 EN 挤出去 */
+@media (max-width: 1199px) {
+  .navbar .portal-chip {
+    padding: 3px;
+  }
+
+  .navbar .portal-chip span {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .navbar .portal-chip {
+    display: none;
+  }
+}
+
 /* 三横线菜单最后一项：本组成员登录 Balynx 入口（宽屏没有三横线菜单，不显示） */
 .nav-portal {
   display: none;

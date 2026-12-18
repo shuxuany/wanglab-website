@@ -30,12 +30,13 @@ affiliation: ""
 # 刊头右侧的单位标志（可选）：name 为名称，logo 为 public/ 下的图片，url 为链接；不填则不显示
 university: {}
 
-# 「本组成员登录 Balynx 入口」：放在三横线菜单的最后一项（课题组内部系统，学号 + 密码登录，注册需管理员审核）
+# 「本组成员登录 Balynx 入口」：电脑上在导航栏右侧，手机上在三横线菜单最后一项（课题组内部系统，学号 + 密码登录，注册需管理员审核）
 #  - url 留空则不显示入口；icon 为 public/ 下的图标；系统每天 9:00–21:00 开放
 ledger_portal:
   url: https://www.u3808424.nyat.app:48991
   icon: images/brand/balynx.svg
   label: { zh: 本组成员登录 Balynx 入口, en: Lab members · Balynx sign-in }
+  short: { zh: 本组成员登录 Balynx 入口, en: Balynx sign-in }   # 电脑端导航栏里显示的名字（太长挤不下时可改短）
 
 # 刊头大标题下方的英文名
 lab_en: Visual Computing and Intelligent Decision Lab

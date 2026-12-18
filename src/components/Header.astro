@@ -22,7 +22,7 @@ const mastImg = inPublic(site.masthead_image) ? asset(site.masthead_image) : '';
 // 实验室标志图片：刊头用完整标志（已含中英文全称），导航栏用简版
 const hasFull = inPublic(site.logo?.full);
 const hasCompact = inPublic(site.logo?.compact);
-// 「本组成员登录 Balynx 入口」：只放在手机 / 窄屏的三横线菜单里（site.yaml 的 ledger_portal.url 留空则不显示）
+// 「本组成员登录 Balynx 入口」：电脑上在导航栏右侧（EN 旁），手机 / 窄屏放在三横线菜单最后一项（site.yaml 的 ledger_portal.url 留空则不显示）
 const portal = site.ledger_portal?.url ? site.ledger_portal : null;
 
 // 下拉菜单
@@ -148,6 +148,14 @@ const subs: Partial<Record<NavKey, { label: string; href: string; color?: string
       <input type="search" name="q" placeholder={u.searchPh} aria-label={u.searchPh} />
       <button type="submit" aria-label={u.searchPh}><Icon name="search" size={15} /></button>
     </form>
+    {
+      portal && (
+        <a class="portal-chip" href={portal.url} target="_blank" rel="noopener" title={t(portal.label, lang)}>
+          <img src={asset(portal.icon)} alt="" width="24" height="24" />
+          <span>{t(portal.short ?? portal.label, lang)}</span>
+        </a>
+      )
+    }
     <a class="lang-switch" href={switchLangHref(Astro.url.pathname, other)} hreflang={other === 'zh' ? 'zh-CN' : 'en'} aria-label={u.a11y.switchLang}>
       {u.langLabel}
     </a>
