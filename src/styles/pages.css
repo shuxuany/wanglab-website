@@ -248,6 +248,26 @@
   color: var(--text-2);
 }
 
+.proj-secret {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--bg-soft, #f3f5f9);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.proj-secret::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e07a2f;
+}
+
 .pat-source {
   margin-top: 36px;
   font-size: 13px;
