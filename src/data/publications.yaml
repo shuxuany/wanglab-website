@@ -2,6 +2,7 @@
 #  论文成果（网页会自动按年份倒序排列）
 #  数据来源：OpenAlex 学术数据库（2026-10 检索），已人工剔除重名误归属与重复的预印本条目。
 #  可能有遗漏（如中文期刊、最新录用论文），请补充或修改。
+#  ccf：按 CCF 第七版目录（2026 年 3 月发布）标注，期刊和会议都标，目录里没有的不写（2026-12-18 核对）。
 #
 #  - authors：作者列表；通讯作者在名字后加 *，共同第一作者加 #
 #             与 members.yaml 中英文名或 aliases 一致的作者会自动加粗
@@ -36,6 +37,7 @@
   venue: "IEEE Transactions on Intelligent Transportation Systems"
   short: "IEEE TITS"
   year: 2026
+  ccf: B
   topic: { zh: "城市交通预测", en: "Urban traffic prediction" }
   category: transport
   impact: 9.1
@@ -65,6 +67,7 @@
   venue: "Medical Image Analysis"
   short: "MedIA"
   year: 2026
+  ccf: C
   topic: { zh: "精神分裂症影像诊断", en: "Schizophrenia diagnosis" }
   category: medical
   impact: 14.0
@@ -96,6 +99,7 @@
   venue: "IEEE Transactions on Multimedia"
   short: "IEEE TMM"
   year: 2026
+  ccf: A
   topic: { zh: "终身概念学习", en: "Lifelong concept learning" }
   category: multimodal
   impact: 9.9
@@ -128,6 +132,7 @@
   venue: "IEEE Transactions on Intelligent Transportation Systems"
   short: "IEEE TITS"
   year: 2025
+  ccf: B
   topic: { zh: "飞行器航迹预测", en: "Aircraft trajectory prediction" }
   category: transport
   impact: 9.1
@@ -148,6 +153,7 @@
   venue: "Neurocomputing"
   short: "Neurocomputing"
   year: 2025
+  ccf: C
   topic: { zh: "屏下摄像头图像复原", en: "Under-display camera restoration" }
   category: enhance
   impact: 6.7
@@ -179,6 +185,7 @@
   venue: "IEEE Transactions on Very Large Scale Integration (VLSI) Systems"
   short: "IEEE TVLSI"
   year: 2025
+  ccf: B
   topic: { zh: "目标检测硬件加速", en: "Detection hardware acceleration" }
   category: hardware
   volume: "33(7), 2064–2068"
@@ -219,6 +226,7 @@
   venue: "Medical Image Analysis"
   short: "MedIA"
   year: 2025
+  ccf: C
   topic: { zh: "纹状体精细分区", en: "Striatal parcellation" }
   category: medical
   impact: 14.0
@@ -250,6 +258,7 @@
   venue: "Pattern Recognition"
   short: "Pattern Recognition"
   year: 2024
+  ccf: B
   topic: { zh: "压缩视频增强", en: "Compressed video enhancement" }
   category: enhance
   impact: 9.1
@@ -344,6 +353,7 @@
   venue: "IEEE Transactions on Intelligent Transportation Systems"
   short: "IEEE TITS"
   year: 2022
+  ccf: B
   topic: { zh: "三维目标检测", en: "3D object detection" }
   category: detection
   impact: 9.1
@@ -396,6 +406,7 @@
   venue: "IEEE Transactions on Circuits and Systems for Video Technology"
   short: "IEEE TCSVT"
   year: 2021
+  ccf: B
   topic: { zh: "光学防抖", en: "Optical image stabilization" }
   category: motion
   impact: 10.8
@@ -438,7 +449,7 @@
   year: 2021
   topic: { zh: "长时目标跟踪", en: "Long-term tracking" }
   category: detection
-  ccf: B
+  ccf: C
   doi: "10.1007/978-3-030-87361-5_47"
 
 - title: "OAENet: Oriented attention ensemble for accurate facial expression recognition"
@@ -446,6 +457,7 @@
   venue: "Pattern Recognition"
   short: "Pattern Recognition"
   year: 2020
+  ccf: B
   topic: { zh: "人脸表情识别", en: "Facial expression recognition" }
   category: face
   impact: 9.1
@@ -473,6 +485,7 @@
   venue: "IEEE Journal of Biomedical and Health Informatics"
   short: "IEEE JBHI"
   year: 2019
+  ccf: C
   topic: { zh: "PPG 心率监测", en: "PPG heart-rate monitoring" }
   category: medical
   impact: 7.7
@@ -525,7 +538,7 @@
   year: 2017
   topic: { zh: "人脸图像增强", en: "Face image enhancement" }
   category: face
-  ccf: B
+  ccf: C
   doi: "10.1007/978-3-319-71607-7_44"
 
 - title: "Uncertain Region Identification for Stereoscopic Foreground Cutout"
@@ -535,7 +548,7 @@
   year: 2017
   topic: { zh: "立体图像前景抠图", en: "Stereo foreground cutout" }
   category: detection
-  ccf: B
+  ccf: C
   doi: "10.1007/978-3-319-71598-8_35"
 
 - title: "Automatic Reflection Removal using Gradient Intensity and Motion Cues"
@@ -552,6 +565,7 @@
   authors: ["Chun-Ting Huang", "Zhengning Wang", "C.-C. Jay Kuo"]
   venue: "Journal of Visual Communication and Image Representation"
   year: 2016
+  ccf: C
   topic: { zh: "远距离人脸识别", en: "Long-distance face recognition" }
   category: face
   volume: "41, 140–153"
@@ -644,6 +658,7 @@
   authors: ["Linfeng Xu", "Hongliang Li", "Liaoyuan Zeng", "Zhengning Wang", "Guanghui Liu"]
   venue: "IEEE International Symposium on Circuits and Systems (ISCAS)"
   year: 2013
+  ccf: B
   topic: { zh: "显著性检测", en: "Saliency detection" }
   category: detection
   volume: "19, 945–949"
@@ -698,6 +713,7 @@
   authors: ["Linfeng Xu", "Hongliang Li", "Zhengning Wang"]
   venue: "IEEE International Symposium on Circuits and Systems (ISCAS)"
   year: 2012
+  ccf: B
   topic: { zh: "显著性检测", en: "Saliency detection" }
   category: detection
   volume: "19, 2673–2676"
@@ -784,6 +800,7 @@
   authors: ["Zhengning Wang", "Jun Yang", "Qiang Peng", "Changqian Zhu"]
   venue: "International Conference on Image and Graphics (ICIG)"
   year: 2007
+  ccf: C
   topic: { zh: "视频编码", en: "Video coding" }
   category: coding
   volume: "6, 259–262"
@@ -794,6 +811,7 @@
   venue: "IEEE International Conference on Multimedia and Expo (ICME)"
   short: "ICME"
   year: 2007
+  ccf: B
   topic: { zh: "视频编码", en: "Video coding" }
   category: coding
   volume: "15, 1563–1566"
