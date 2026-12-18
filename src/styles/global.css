@@ -2706,3 +2706,49 @@ a.cite-title:hover {
     animation: none !important;
   }
 }
+
+/* 三横线菜单最后一项：本组成员登录 Balynx 入口（宽屏没有三横线菜单，不显示） */
+.nav-portal {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .nav-portal {
+    display: block;
+    margin-top: 12px;
+  }
+
+  .nav-portal a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-deep);
+  }
+
+  .nav-portal a:active,
+  .nav-portal a:hover {
+    border-color: var(--orange);
+    background: #fff;
+  }
+
+  .nav-portal img {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+
+  .nav-portal span {
+    flex: 1;
+  }
+
+  .nav-portal svg {
+    color: var(--text-3);
+  }
+}
