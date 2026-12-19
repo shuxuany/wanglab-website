@@ -225,7 +225,7 @@ alumni:
   - { name: { zh: 刘旭航, en: Xuhang Liu }, degree: master, year: 2021, gender: m }
   - { name: { zh: 徐宇航, en: Yuhang Xu }, degree: master, year: 2021, gender: m, now: { zh: 上海华为, en: "Huawei, Shanghai" }, photo: images/alumni/xuyuhang.jpg }
   - { name: { zh: 朱许, en: Xu Zhu }, degree: master, year: 2021, gender: m, now: { zh: 成都沃飞长空, en: "Aerofugia, Chengdu" }, photo: images/alumni/zhuxu.jpg }
-  - { name: { zh: 冯妤婕, en: Yujie Feng }, degree: master, year: 2020, gender: f }
+  - { name: { zh: 冯妤婕, en: Yujie Feng }, degree: master, year: 2020, gender: f, now: { zh: 东莞华为, en: "Huawei, Dongguan" }, photo: images/alumni/fengyujie.jpg }
   - { name: { zh: 彭大伟, en: Dawei Peng }, degree: master, year: 2020, gender: m, now: { zh: 广东, en: Guangdong }, photo: images/alumni/pengdawei.jpg }
   - { name: { zh: 商勇彬, en: Yongbin Shang }, degree: master, year: 2020, gender: m }
   - { name: { zh: 奚伟航, en: Weihang Xi }, degree: master, year: 2020, gender: m }
