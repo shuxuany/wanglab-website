@@ -246,4 +246,4 @@ alumni:
   - { name: { zh: 韩明燕, en: Mingyan Han }, degree: master, year: 2014, gender: f, now: { zh: 成都, en: Chengdu }, photo: images/alumni/hanmingyan.jpg }
   - { name: { zh: 孙铁成, en: Tiecheng Sun }, degree: master, year: 2014, now: { zh: 广东超维动力, en: "Kinetix AI, Guangdong" }, photo: images/alumni/suntiecheng.jpg }
   - { name: { zh: 蒋妍, en: Yan Jiang }, degree: master, year: 2013, gender: f, now: { zh: 杭州, en: Hangzhou }, photo: images/alumni/jiangyan.jpg }
-  - { name: { zh: 倪霄龙, en: Xiaolong Ni }, degree: master, year: 2013, gender: m }
+  - { name: { zh: 倪霄龙, en: Xiaolong Ni }, degree: master, year: 2013, gender: m, now: { zh: 上海华为, en: "Huawei, Shanghai" }, photo: images/alumni/nixiaolong.jpg }
