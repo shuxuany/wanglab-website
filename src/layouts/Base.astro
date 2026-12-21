@@ -24,6 +24,9 @@ const fullTitle = title ? `${title} | ${siteName}` : aff ? `${siteName} | ${aff}
 const desc = description ?? t(site.intro, lang);
 const zhUrl = new URL(switchLangHref(Astro.url.pathname, 'zh'), Astro.site);
 const enUrl = new URL(switchLangHref(Astro.url.pathname, 'en'), Astro.site);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+// 分享到微信、社交平台时的预览图（校园图书馆，1200×630，已带 VCID Lab 水印）
+const ogImage = new URL(asset('og-cover.jpg'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -36,6 +39,15 @@ const enUrl = new URL(switchLangHref(Astro.url.pathname, 'en'), Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="sitemap" type="application/xml" href={asset('sitemap.xml')} />
     <meta name="theme-color" content="#050816" />
     <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
     <link rel="icon" type="image/png" sizes="192x192" href={asset('favicon-192.png')} />

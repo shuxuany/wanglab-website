@@ -37,6 +37,7 @@
   venue: "IEEE Transactions on Intelligent Transportation Systems"
   short: "IEEE TITS"
   year: 2026
+  doi: "10.1109/tits.2026.3753721"
   ccf: B
   topic: { zh: "城市交通预测", en: "Urban traffic prediction" }
   category: transport
