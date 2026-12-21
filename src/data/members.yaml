@@ -209,6 +209,8 @@ groups:
 #  - gender：m / f，决定卡通头像（男 / 女），不填时显示中性头像；有照片时填 photo，会替换卡通头像
 #            2026-10-29 暂按姓名猜测填写，请核对后修改
 #  - now：毕业去向（可选）；aliases：论文、专利中的其他英文写法（论文页会自动加粗）
+#  - city：所在城市（可选）。团队成员页的去向地图会从 now 里自动认城市（如「上海华为」→ 上海、「哈工大博士」→ 哈尔滨，
+#          只写省份的放省会）；认不出或认错时填 city，例如 city: 深圳。城市表在 src/components/AlumniMap.astro
 alumni:
   - { name: { zh: 陈芳, en: Fang Chen }, degree: master, year: 2023, gender: f, now: { zh: 东莞华为, en: "Huawei, Dongguan" }, photo: images/alumni/chenfang.jpg }
   - { name: { zh: 李东升, en: Dongsheng Li }, degree: master, year: 2023, gender: m, now: { zh: 深圳精锋医疗, en: "Edge Medical, Shenzhen" }, photo: images/alumni/lidongsheng.jpg }

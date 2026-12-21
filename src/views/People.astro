@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Icon from '../components/Icon.astro';
+import AlumniMap from '../components/AlumniMap.astro';
 import { site, pi, groups, alumni, t, list, asset, href, initials, avatarColors, paragraphs, type Lang } from '../lib/site';
 import { ui } from '../lib/i18n';
 
@@ -107,6 +108,7 @@ const avatarOf = (a: any) => `images/avatars/${a.gender === 'm' ? 'male' : a.gen
       alumni.length > 0 && (
         <section class="people-group" id="alumni">
           <SectionHead title={u.people.alumni} en={ui[other].people.alumni} />
+          <AlumniMap lang={lang} />
           <ul class="person-grid">
             {alumni.map((a, i) => (
               <li class="person" data-reveal style={`--d:${(i % 5) * 70}ms`}>
