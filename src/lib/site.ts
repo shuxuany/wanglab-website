@@ -230,6 +230,14 @@ export function href(path: string, lang: Lang): string {
 }
 
 /** public/ 下的静态文件链接；外部链接原样返回 */
+// 相册封面：有 tools/thumbs.mjs 生成的 960px 缩略图时给 srcset，浏览器按屏幕和显示尺寸选缩略图或原图
+export function coverImage(path?: string): { src: string; srcset?: string } {
+  if (!path) return { src: '' };
+  const thumb = path.replace(/^(images\/life\/.+\/)([^/]+)$/, '$1thumb/$2');
+  if (thumb !== path && existsSync(joinPath(process.cwd(), 'public', thumb))) return { src: asset(thumb), srcset: `${asset(thumb)} 960w, ${asset(path)} 1600w` };
+  return { src: asset(path) };
+}
+
 export function asset(path?: string): string {
   if (!path) return '';
   if (/^(https?:)?\/\//.test(path)) return path;

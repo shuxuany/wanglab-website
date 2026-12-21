@@ -21,7 +21,23 @@ const { lang, title, description } = Astro.props;
 const siteName = t(site.name, lang);
 const aff = t(site.affiliation, lang);
 const fullTitle = title ? `${title} | ${siteName}` : aff ? `${siteName} | ${aff}` : siteName;
-const desc = description ?? t(site.intro, lang);
+// 网页摘要（搜索结果、分享卡片里那段介绍）：搜索引擎只显示约 160 个英文字符 / 80～90 个汉字，
+// 长的按句子截短；连一句都放不下时在词边界截断加省略号
+const clip = (text: string, max: number) => {
+  const s = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  // 缩写里的点不算句号（Prof. Wang、Ph.D.、e.g.、et al.）
+  const ABBR = /\b(Prof|Dr|Mr|Ms|Mrs|St|No|Fig|vs|et al|e\.g|i\.e|Ph\.D|M\.S|B\.S|B\.Eng)\./g;
+  const guarded = s.replace(ABBR, (m) => m.replace(/\./g, '\u2024'));
+  // 中文句号后面直接接下一句；英文句号后面要有空格（或到结尾）才算一句结束
+  const sentences = (guarded.match(/[^。！？.!?]+(?:[。！？]+|[.!?]+(?=\s|$))\s*/g) ?? []).map((x) => x.replace(/\u2024/g, '.'));
+  let out = '';
+  for (const x of sentences) { if ((out + x).trim().length > max) break; out += x; }
+  if (out.trim().length >= max * 0.45) return out.trim();
+  const cut = s.slice(0, max - 1);
+  return (lang === 'zh' ? cut : cut.replace(/[\s,;:—–-]+\S*$/, '')) + '…';
+};
+const desc = clip(description ?? t(site.intro, lang), lang === 'zh' ? 90 : 160);
 const zhUrl = new URL(switchLangHref(Astro.url.pathname, 'zh'), Astro.site);
 const enUrl = new URL(switchLangHref(Astro.url.pathname, 'en'), Astro.site);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;

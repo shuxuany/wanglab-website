@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { site, life, t, asset, formatDate, type Lang } from '../lib/site';
+import { site, life, t, asset, coverImage, formatDate, type Lang } from '../lib/site';
 import { ui } from '../lib/i18n';
 
 interface Props {
@@ -30,9 +30,10 @@ const albums = life.map((a: any) => {
   const stills = photos.filter((p) => !p.video);
   const videos = photos.length - stills.length;
   const count = [stills.length && u.life.photos(stills.length), videos && u.life.videos(videos)].filter(Boolean).join(' · ');
-  // 封面：cover 字段，否则第一张照片
-  const cover = a.cover ? asset(a.cover) : stills[0]?.src;
-  return { ...a, photos, cover, count, title: t(a.title, lang), tag: t(a.tag, lang), desc: t(a.desc, lang), date: showDate(a.date) };
+  // 封面：cover 字段，否则第一张照片（有缩略图时用缩略图）
+  const coverPath = a.cover || ((a.photos ?? []) as any[]).map((p) => p?.src).find((s) => s && !isVideo(s));
+  const { src: cover, srcset: coverSet } = coverImage(coverPath);
+  return { ...a, photos, cover, coverSet, count, title: t(a.title, lang), tag: t(a.tag, lang), desc: t(a.desc, lang), date: showDate(a.date) };
 });
 // 第一个相册占 2×2；相册数凑不满最后一行时，让最后一个相册横向占两格，避免留空
 const n = albums.length;
@@ -52,7 +53,7 @@ const wideOn2 = n > 1 && (n + 1) % 2 === 1;
             <article id={a.id} class:list={['album', { 'album-feature': i === 0, 'is-empty': !a.cover, 'album-wide-3': wideOn3 && i === n - 1, 'album-wide-2': wideOn2 && i === n - 1 }]} data-reveal style={`--d:${Math.min(i, 5) * 70}ms`}>
               {a.cover ? (
                 <button class="album-cover" type="button" data-album={JSON.stringify(a.photos)} aria-label={`${u.life.view}: ${a.title}`}>
-                  <img src={a.cover} alt={a.title} loading={i < 3 ? 'eager' : 'lazy'} />
+                  <img src={a.cover} srcset={a.coverSet} sizes={i === 0 ? '(max-width: 760px) 100vw, 800px' : '(max-width: 760px) 100vw, 400px'} alt={a.title} loading={i < 3 ? 'eager' : 'lazy'} />
                   <span class="album-count">
                     <Icon name="image" size={14} />
                     {a.count}

@@ -20,6 +20,7 @@ import {
   list,
   href,
   asset,
+  coverImage,
   paragraphs,
   formatDate,
   dateParts,
@@ -395,7 +396,7 @@ const lifeTeaser = life
         <div class="life-mosaic">
           {lifeTeaser.map((a: any, i: number) => (
             <a class="life-tile" href={`${href('life', lang)}${a.id ? `#${a.id}` : ''}`} data-reveal style={`--d:${i * 80}ms`}>
-              <img src={asset(a.coverSrc)} alt={t(a.title, lang)} loading="lazy" />
+              <img {...coverImage(a.coverSrc)} sizes={i === 0 ? '(max-width: 760px) 100vw, 640px' : '(max-width: 760px) 100vw, 420px'} alt={t(a.title, lang)} loading="lazy" />
               <span class="life-tile-cap">
                 <span class="life-tile-meta">
                   {t(a.tag, lang)}

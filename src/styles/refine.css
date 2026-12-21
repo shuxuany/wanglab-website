@@ -476,3 +476,72 @@
   width: auto;
   height: 44px;
 }
+
+/* ---------- 触控目标不小于 24px（2026-12-21）：只放大能点的范围，看上去和原来一样 ---------- */
+/* 论文条目下的 [DOI] [PDF] [Code]：上下各加 4px 的点击范围，再用负外边距抵消，排版不动 */
+.cite-links a {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+/* 首页轮播的小圆点：按钮本身是 24px 高的透明点击范围，圆点画在里面（::before），看上去仍是 10px 的点；
+   进度条改用 clip-path 从左往右露出，保持圆头 */
+.slider-dots {
+  gap: 0;
+  padding-block: 3px;
+}
+
+.slider-dot,
+.slider-dot:hover,
+.slider-dot.is-active {
+  width: 16px;
+  height: 24px;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+}
+
+.slider-dot.is-active {
+  width: 40px;
+}
+
+.slider-dot::before {
+  content: '';
+  position: absolute;
+  inset: 7px 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.3s;
+}
+
+.slider-dot:hover::before {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.slider-dot.is-active::before {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.slider-dot span {
+  inset: 7px 3px;
+  border-radius: 999px;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+}
+
+.slider-dot.is-active span {
+  animation-name: dot-fill;
+}
+
+@keyframes dot-fill {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.slider-play {
+  width: 24px;
+  height: 24px;
+  margin-right: 5px;
+}
