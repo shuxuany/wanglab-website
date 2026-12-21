@@ -7,7 +7,8 @@
 #  - color：该方向的主题色（卡片高光、论文标签都会使用）
 #  - art：研究方向页的动态插画样式：brain / flow / restore / cloud3d / trajectory / experts
 #  - icon：研究方向卡片上的圆形图标：route / scan / code / brain / image / robot（完整列表见 components/Icon.astro）
-#  - image：可选，放真实配图后会替换动态插画，例如 images/research/rl.jpg
+#  - image：可选，放真实配图后会替换动态插画（研究方向页，以及首页轮播里没有论文配图的那张），例如 images/research/rl.jpg
+#           也可以在课题组门户「网站 → 基本信息 → 研究方向」里上传（按 4:3 裁剪、加水印），或去掉改回动态插画
 #  - description 中空一行即分段
 # ==============================================================
 

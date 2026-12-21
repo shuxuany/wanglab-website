@@ -545,3 +545,16 @@
   height: 24px;
   margin-right: 5px;
 }
+
+/* 首页轮播：研究方向有真实配图（research.yaml 的 image）时代替动态插画，和插画一样铺满并缓慢推近 */
+.slide-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+.slide.is-active .slide-art img {
+  animation: kenburns 8s linear forwards;
+}

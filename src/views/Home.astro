@@ -208,7 +208,7 @@ const lifeTeaser = life
                 ) : (
                   r && (
                     <div class="slide-art">
-                      <DirectionArt art={r.art} color={r.color} uid={`s${i}`} />
+                      {r.image ? <img src={asset(r.image)} alt={t(r.title, lang)} loading="lazy" /> : <DirectionArt art={r.art} color={r.color} uid={`s${i}`} />}
                     </div>
                   )
                 )}
