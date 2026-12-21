@@ -74,28 +74,40 @@ function orgOf(a: any, place: { city: string; approx?: string }): string {
 
 const HOME = '成都';
 type Person = { n: string; o: string; y: number };
-const cities: Record<string, { name: string; prov: string; x: number; y: number; people: Person[]; approx: string[] }> = {};
+type Group = { role: string; names: string[] };
+type CityRec = { name: string; prov: string; x: number; y: number; people: Person[]; approx: string[]; groups: Group[]; cur: number };
+const cities: Record<string, CityRec> = {};
+const cityRec = (key: string): CityRec => {
+  if (!cities[key]) { const [en, lon, lat, prov] = CITIES[key]; const [x, y] = toScreen(lon, lat, map.t); cities[key] = { name: zh ? key : en, prov, x, y, people: [], approx: [], groups: [], cur: 0 }; }
+  return cities[key];
+};
 let placed = 0;
 for (const a of alumni) {
   const place = placeOf(a);
   if (!place) continue;
-  const [en, lon, lat, prov] = CITIES[place.city];
-  const [x, y] = toScreen(lon, lat, map.t);
-  const c = (cities[place.city] ??= { name: zh ? place.city : en, prov, x, y, people: [], approx: [] });
+  const c = cityRec(place.city);
   c.people.push({ n: t(a.name, lang), o: orgOf(a, place), y: a.year });
   if (place.approx && !c.approx.includes(place.approx)) c.approx.push(place.approx);
   placed++;
 }
-// 课题组在成都：导师和在读成员
-const current = groups.reduce((s: number, g: any) => s + (g.members?.length ?? 0), 0);
-if (!cities[HOME]) { const [en, lon, lat, prov] = CITIES[HOME]; const [x, y] = toScreen(lon, lat, map.t); cities[HOME] = { name: zh ? HOME : en, prov, x, y, people: [], approx: [] }; }
-const home = cities[HOME];
-const groupText = groups.map((g: any) => `${t(g.role, lang)} ${g.members?.length ?? 0}`).join(zh ? ' · ' : ' · ');
-const homeNote = zh
-  ? `电子科技大学（课题组所在地）：${t(pi.name, lang)}教授与在读成员 ${current} 人（${groupText}）`
-  : `UESTC (home of the lab): Prof. ${t(pi.name, lang)} and ${current} current members (${groupText})`;
+// 在读成员：都在成都电子科技大学；members.yaml 里给某人填了 city（例如外出联合培养）就放到那个城市
+const home = cityRec(HOME);
+home.groups.push({ role: zh ? '导师' : 'Principal Investigator', names: [t(pi.name, lang)] });
+let current = 0;
+for (const g of groups as any[]) {
+  for (const m of g.members ?? []) {
+    const c = cityRec(m.city && CITIES[m.city] ? m.city : HOME);
+    let grp = c.groups.find((x) => x.role === t(g.role, lang));
+    if (!grp) c.groups.push((grp = { role: t(g.role, lang), names: [] }));
+    grp.names.push(t(m.name, lang));
+    c.cur++; current++;
+  }
+}
+const homeNote = zh ? '电子科技大学 · 课题组所在地' : 'UESTC · home of the lab';
 
-const list = Object.entries(cities).sort((a, b) => b[1].people.length - a[1].people.length || (a[0] === HOME ? -1 : 1));
+const list = Object.entries(cities).sort((a, b) => b[1].people.length - a[1].people.length || b[1].cur - a[1].cur);
+const curCities = list.filter(([, c]) => c.cur);
+const ringR = (k: string, c: CityRec) => (k === HOME ? 7.5 : r(c.people.length)) + 5 + 2.2 * Math.sqrt(c.cur);
 const alumniCities = list.filter(([, c]) => c.people.length).length;
 const maxN = Math.max(...list.map(([, c]) => c.people.length), 1);
 const r = (n: number) => 4.5 + 7 * Math.sqrt(n / maxN);
@@ -106,14 +118,17 @@ const arc = (c: { x: number; y: number }) => {
   return `M${home.x.toFixed(1)} ${home.y.toFixed(1)}Q${(mx + (dy / len) * bend).toFixed(1)} ${(my - (dx / len) * bend).toFixed(1)} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`;
 };
 // 城市名标签：依次试右、左、上、下，压到别的标签或圆点就换位置；都不行就拉一条引线放到旁边
-const labelText = (c: { name: string; people: Person[] }) => c.name + (c.people.length ? ` ${c.people.length}` : '');
+const labelText = (c: CityRec) =>
+  c.cur ? (zh ? `${c.name} 在读 ${c.cur}` + (c.people.length ? ` · 校友 ${c.people.length}` : '') : `${c.name} · ${c.cur} current` + (c.people.length ? ` · ${c.people.length} alumni` : ''))
+    : c.name + (c.people.length ? ` ${c.people.length}` : '');
 const textW = (s: string) => [...s].reduce((w, ch) => w + (/[\u4e00-\u9fff]/.test(ch) ? 15 : 8.6), 0);
 type Box = [number, number, number, number];
 const hit = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
-const taken: Box[] = list.map(([k, c]) => { const rr = k === HOME ? 7.5 : r(c.people.length); return [c.x - rr, c.y - rr, c.x + rr, c.y + rr] as Box; });
+const dotR = (k: string, c: CityRec) => (c.cur ? ringR(k, c) : k === HOME ? 7.5 : r(c.people.length));
+const taken: Box[] = list.map(([k, c]) => { const rr = dotR(k, c); return [c.x - rr, c.y - rr, c.x + rr, c.y + rr] as Box; });
 const labels: Record<string, { x: number; y: number; anchor: string; lx?: number; ly?: number }> = {};
 for (const [k, c] of list) {
-  const rr = k === HOME ? 7.5 : r(c.people.length), w = textW(labelText(c)), h = 16;
+  const rr = dotR(k, c), w = textW(labelText(c)), h = 16;
   const tries: { x: number; y: number; anchor: string; box: Box; lx?: number; ly?: number }[] = [
     { x: rr + 5, y: 5, anchor: 'start', box: [c.x + rr + 4, c.y - h / 2, c.x + rr + 6 + w, c.y + h / 2] },
     { x: -rr - 5, y: 5, anchor: 'end', box: [c.x - rr - 6 - w, c.y - h / 2, c.x - rr - 4, c.y + h / 2] },
@@ -128,14 +143,14 @@ for (const [k, c] of list) {
   taken.push(pick.box);
   labels[k] = pick;
 }
-const provHas = new Set(list.filter(([, c]) => c.people.length || c === home).map(([, c]) => c.prov));
+const provHas = new Set(list.filter(([, c]) => c.people.length || c.cur).map(([, c]) => c.prov));
 
 // 给浏览器端的数据：城市、省份的小窗内容
 const data = {
   lang,
   home: HOME,
   homeNote,
-  cities: Object.fromEntries(list.map(([k, c]) => [k, { name: c.name, prov: c.prov, x: c.x, y: c.y, people: c.people, approx: c.approx.map((p) => (zh ? p : PROV_EN[p])) }])),
+  cities: Object.fromEntries(list.map(([k, c]) => [k, { name: c.name, prov: c.prov, x: c.x, y: c.y, people: c.people, approx: c.approx.map((p) => (zh ? p : PROV_EN[p])), groups: c.groups, cur: c.cur }])),
   provs: Object.fromEntries(map.provinces.map((p: any) => [p.short, zh ? p.name : PROV_EN[p.short] ?? p.short])),
   w: map.width, h: map.height,
 };
@@ -146,14 +161,14 @@ const total = alumni.length;
 <div class="amap" data-reveal>
   <p class="amap-stat">
     {zh ? (
-      <>已知去向的 <b>{placed}</b> 位校友分布在 <b>{alumniCities}</b> 个城市，课题组在<b>成都</b>。<span class="amap-hint">把鼠标移到省份或城市上（手机上点一下）查看</span></>
+      <>课题组在<b>成都</b>，在读成员 <b>{current}</b> 人；已知去向的 <b>{placed}</b> 位校友分布在 <b>{alumniCities}</b> 个城市。<span class="amap-hint">把鼠标移到省份或城市上（手机上点一下）查看</span></>
     ) : (
-      <><b>{placed}</b> alumni in <b>{alumniCities}</b> cities, with the lab based in <b>Chengdu</b>. <span class="amap-hint">Hover over (or tap) a province or city for details.</span></>
+      <>The lab is based in <b>Chengdu</b> with <b>{current}</b> current members; <b>{placed}</b> alumni work in <b>{alumniCities}</b> cities. <span class="amap-hint">Hover over (or tap) a province or city for details.</span></>
     )}
   </p>
   <div class="amap-body">
     <div class="amap-stage">
-      <svg class="amap-svg" viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={zh ? '课题组毕业校友去向地图' : 'Map of where our alumni work'}>
+      <svg class="amap-svg" viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={zh ? '课题组在读成员与毕业校友分布地图' : 'Map of current members and alumni'}>
         <defs>
           <radialGradient id="amapGlow">
             <stop offset="0" stop-color="#ffb17a" stop-opacity="0.95" />
@@ -177,9 +192,10 @@ const total = alumni.length;
         <g class="amap-cities">
           {list.map(([k, c]) => (
             <g class:list={['city', { home: k === HOME }]} data-c={k} transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`}>
-              <circle r={r(c.people.length) * 2.6} class="glow" />
-              {k === HOME && <circle r="10" class="pulse" />}
-              <circle r={k === HOME ? 7.5 : r(c.people.length)} class="dot" />
+              {c.people.length > 0 && <circle r={r(c.people.length) * 2.6} class="glow" />}
+              {c.cur > 0 && <circle r={ringR(k, c)} class="cur-ring" />}
+              {c.cur > 0 && <circle r={ringR(k, c)} class="pulse" />}
+              <circle r={k === HOME ? 7.5 : c.people.length ? r(c.people.length) : 4} class="dot" />
               {labels[k].lx !== undefined && <line x1="0" y1="0" x2={labels[k].lx} y2={labels[k].ly} class="leader" />}
               <text x={labels[k].x} y={labels[k].y} text-anchor={labels[k].anchor} class="label">{labelText(c)}</text>
               <circle r="22" class="hit" />
@@ -190,11 +206,18 @@ const total = alumni.length;
       <div class="amap-tip" hidden role="status" aria-live="polite"></div>
     </div>
     <ol class="amap-list">
-      {list.map(([k, c]) => (
+      {curCities.map(([k, c]) => (
+        <li data-c={k} tabindex="0" class="cur">
+          <span class="amap-city">{zh ? `在读 · ${c.name}` : `Current · ${c.name}`}</span>
+          <span class="amap-bar"><i style={`width:${Math.max(6, (c.cur / current) * 100)}%`}></i></span>
+          <span class="amap-n">{c.cur}</span>
+        </li>
+      ))}
+      {list.filter(([, c]) => c.people.length).map(([k, c]) => (
         <li data-c={k} tabindex="0">
           <span class="amap-city">{c.name}</span>
           <span class="amap-bar"><i style={`width:${Math.max(6, (c.people.length / maxN) * 100)}%`}></i></span>
-          <span class="amap-n">{k === HOME && !c.people.length ? (zh ? '课题组' : 'Lab') : c.people.length}</span>
+          <span class="amap-n">{c.people.length}</span>
         </li>
       ))}
     </ol>
@@ -207,7 +230,7 @@ const total = alumni.length;
 
 <script>
   type Person = { n: string; o: string; y: number };
-  type City = { name: string; prov: string; x: number; y: number; people: Person[]; approx: string[] };
+  type City = { name: string; prov: string; x: number; y: number; people: Person[]; approx: string[]; groups: { role: string; names: string[] }[]; cur: number };
   type Data = { lang: string; home: string; homeNote: string; cities: Record<string, City>; provs: Record<string, string>; w: number; h: number };
 
   for (const root of document.querySelectorAll<HTMLElement>('.amap')) {
@@ -228,33 +251,49 @@ const total = alumni.length;
       }
       box.append(ul);
     };
+    // 在读成员：按导师、博士后、博士、硕士分组，名字连成一段
+    const groupRows = (c: City, box: HTMLElement) => {
+      if (!c.cur) return;
+      box.append(el('p', 'tip-sec cur', zh ? `在读成员 · ${c.cur} 人` : `Current members · ${c.cur}`));
+      for (const g of c.groups) {
+        const p = el('p', 'tip-group');
+        p.append(el('b', '', g.role + (g.names.length > 1 ? ` ${g.names.length}` : '')), document.createTextNode(g.names.join(zh ? '、' : ', ')));
+        box.append(p);
+      }
+    };
+    const alumniHead = (c: City, box: HTMLElement) => { if (c.people.length && c.cur) box.append(el('p', 'tip-sec', zh ? `毕业校友 · ${c.people.length} 人` : `Alumni · ${c.people.length}`)); };
     const cityTip = (key: string) => {
       const c = data.cities[key];
       const box = el('div', '');
-      box.append(el('p', 'tip-head', c.name + (c.people.length ? (zh ? ` · ${c.people.length} 位校友` : ` · ${c.people.length} alumni`) : '')));
+      box.append(el('p', 'tip-head', c.name + (c.people.length && !c.cur ? (zh ? ` · ${c.people.length} 位校友` : ` · ${c.people.length} alumni`) : '')));
       if (c.approx.length) box.append(el('p', 'tip-note', zh ? `含只登记到省份的校友（${c.approx.join('、')}），暂放在省会` : `Includes alumni recorded only by province (${c.approx.join(', ')}), shown at the capital`));
       if (key === data.home) box.append(el('p', 'tip-home', data.homeNote));
+      groupRows(c, box);
+      alumniHead(c, box);
       if (c.people.length) peopleRows(c, box);
       return box;
     };
     const provTip = (short: string) => {
       const box = el('div', '');
       const cs = Object.entries(data.cities).filter(([, c]) => c.prov === short);
-      const n = cs.reduce((s, [, c]) => s + c.people.length, 0);
-      box.append(el('p', 'tip-head', data.provs[short] + (n ? (zh ? ` · ${n} 位校友` : ` · ${n} alumni`) : '')));
+      const n = cs.reduce((s, [, c]) => s + c.people.length, 0), cur = cs.reduce((s, [, c]) => s + c.cur, 0);
+      box.append(el('p', 'tip-head', data.provs[short] + (n && !cur ? (zh ? ` · ${n} 位校友` : ` · ${n} alumni`) : '')));
       if (cs.some(([k]) => k === data.home)) box.append(el('p', 'tip-home', data.homeNote));
+      for (const [, c] of cs) groupRows(c, box);
+      if (n && cur) box.append(el('p', 'tip-sec', zh ? `毕业校友 · ${n} 人` : `Alumni · ${n}`));
       for (const [, c] of cs) {
         if (!c.people.length) continue;
         if (cs.length > 1 || c.name !== data.provs[short]) box.append(el('p', 'tip-sub', c.name + (c.approx.length ? (zh ? '（只登记到省份，暂放省会）' : ' (recorded by province only)') : '')));
         peopleRows(c, box);
       }
-      if (!n && !cs.length) box.append(el('p', 'tip-empty', zh ? '暂无校友' : 'No alumni yet'));
+      if (!n && !cur) box.append(el('p', 'tip-empty', zh ? '暂无校友' : 'No alumni yet'));
       return box;
     };
 
     const place = (px: number, py: number) => {
       const sw = stage.clientWidth, sh = stage.clientHeight;
       tip.hidden = false;
+      tip.style.maxHeight = sh - 8 + 'px';
       const tw = tip.offsetWidth, th = tip.offsetHeight;
       let x = px + 14, y = py + 14;
       if (x + tw > sw - 4) x = Math.max(4, px - tw - 14);
@@ -268,7 +307,7 @@ const total = alumni.length;
       root.querySelectorAll(c ? `[data-c="${c}"]` : `[data-p="${p}"]`).forEach((e) => e.classList.add('on'));
       place(px, py);
     };
-    const hide = () => { tip.hidden = true; pinned = null; root.querySelectorAll('.on').forEach((e) => e.classList.remove('on')); };
+    const hide = () => { tip.hidden = true; pinned = null; tip.classList.remove('pinned'); root.querySelectorAll('.on').forEach((e) => e.classList.remove('on')); };
     const local = (e: PointerEvent | MouseEvent) => { const b = stage.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     const cityPos = (key: string) => { const c = data.cities[key], b = stage.getBoundingClientRect(); return [(c.x / data.w) * b.width, (c.y / data.h) * b.height]; };
     // 圆点挨得近时（上海、杭州、南京）点中的感应区会重叠：取离指针最近的城市
@@ -291,12 +330,13 @@ const total = alumni.length;
     });
     svg.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch' && !pinned) hide(); });
     // 点击（手机上的点一下）：固定小窗，再点空白处关闭
+    tip.addEventListener('click', (e) => e.stopPropagation());
     svg.addEventListener('click', (e) => {
       const t = targetOf(e);
       if (!t) { hide(); return; }
       const [x, y] = local(e);
       show(t, x, y);
-      pinned = t;
+      pinned = t; tip.classList.add('pinned');
     });
     document.addEventListener('click', (e) => { if (pinned && !root.contains(e.target as Node)) hide(); });
     for (const li of root.querySelectorAll<HTMLElement>('.amap-list li')) {
@@ -305,7 +345,7 @@ const total = alumni.length;
       li.addEventListener('mouseleave', () => { if (!pinned) hide(); });
       li.addEventListener('focus', go);
       li.addEventListener('blur', () => { if (!pinned) hide(); });
-      li.addEventListener('click', (e) => { e.stopPropagation(); go(); pinned = li; });
+      li.addEventListener('click', (e) => { e.stopPropagation(); go(); pinned = li; tip.classList.add('pinned'); });
     }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   }
@@ -337,38 +377,49 @@ const total = alumni.length;
   .city { cursor: pointer; }
   .city .glow { fill: url(#amapGlow); opacity: 0.35; transition: opacity 0.2s; }
   .city .dot { fill: #ffb17a; stroke: #fff; stroke-width: 1.4; }
+  .city .cur-ring { fill: rgba(110, 180, 255, 0.16); stroke: #7cc0ff; stroke-width: 2.2; }
   .city.home .dot { fill: #fff; stroke: #f57c40; stroke-width: 3; }
-  .city .pulse { fill: none; stroke: #ffb17a; stroke-width: 2; transform-origin: 0 0; animation: amap-pulse 2.2s ease-out infinite; }
-  @keyframes amap-pulse { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
+  .city .pulse { fill: none; stroke: #7cc0ff; stroke-width: 2; transform-origin: 0 0; animation: amap-pulse 2.2s ease-out infinite; }
+  @keyframes amap-pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
   .city .label { fill: #eaf3ff; font-size: 15px; font-weight: 600; paint-order: stroke; stroke: rgba(4, 27, 51, 0.85); stroke-width: 4px; pointer-events: none; }
   .city .hit { fill: transparent; }
   .city .leader { stroke: rgba(234, 243, 255, 0.55); stroke-width: 1; pointer-events: none; }
   .city:hover .glow, .city.on .glow { opacity: 0.8; }
   .amap-tip {
-    position: absolute; left: 0; top: 0; z-index: 5; width: max-content; max-width: min(300px, 80%);
+    position: absolute; left: 0; top: 0; z-index: 5; width: max-content; max-width: min(340px, 82%);
     background: rgba(255, 255, 255, 0.97); color: var(--text); border-radius: 12px; padding: 10px 12px;
-    box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55); font-size: 13px; line-height: 1.5; pointer-events: none;
+    box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55); font-size: 13px; line-height: 1.5; pointer-events: none; overflow: hidden;
   }
+  .amap-tip.pinned { pointer-events: auto; overflow-y: auto; overscroll-behavior: contain; }
+  .amap-tip :global(.tip-sec) { margin: 8px 0 3px; padding-top: 6px; border-top: 1px solid var(--line); font-weight: 700; font-size: 12.5px; color: var(--orange-deep); }
+  .amap-tip :global(.tip-sec.cur) { color: var(--blue); border-top: 0; padding-top: 0; margin-top: 2px; }
+  .amap-tip :global(.tip-group) { margin: 0 0 4px; color: var(--text-2); font-size: 12.5px; }
+  .amap-tip :global(.tip-group b) { color: var(--text); font-weight: 600; margin-right: 6px; }
   .amap-tip :global(.tip-head) { margin: 0 0 4px; font-weight: 700; color: var(--blue-deep); font-size: 14px; }
   .amap-tip :global(.tip-sub) { margin: 6px 0 2px; font-weight: 600; color: var(--orange-deep); font-size: 12.5px; }
   .amap-tip :global(.tip-home), .amap-tip :global(.tip-note), .amap-tip :global(.tip-empty) { margin: 0 0 4px; color: var(--text-2); font-size: 12.5px; }
-  .amap-tip :global(.tip-people) { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow: hidden; }
+  .amap-tip :global(.tip-people) { list-style: none; margin: 0; padding: 0; }
   .amap-tip :global(.tip-people li) { display: flex; gap: 8px; justify-content: space-between; padding: 1px 0; }
   .amap-tip :global(.tip-people b) { font-weight: 600; white-space: nowrap; }
   .amap-tip :global(.tip-people span) { color: var(--text-2); text-align: right; }
   .amap-list { list-style: none; margin: 0; padding: 4px 0 0; display: flex; flex-direction: column; gap: 4px; }
   .amap-list li {
-    display: grid; grid-template-columns: 5.2em 1fr 2.4em; align-items: center; gap: 8px; color: #dbe9fb; font-size: 14px;
+    display: grid; grid-template-columns: 6.4em 1fr 2.4em; align-items: center; gap: 8px; color: #dbe9fb; font-size: 14px;
     padding: 5px 8px; border-radius: 8px; cursor: pointer; transition: background 0.2s;
   }
   .amap-list li:hover, .amap-list li.on, .amap-list li:focus-visible { background: rgba(255, 255, 255, 0.1); outline: none; }
   .amap-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
   .amap-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #f57c40, #ffb17a); }
+  .amap-list li.cur { margin-bottom: 6px; border: 1px solid rgba(124, 192, 255, 0.35); }
+  .amap-list li.cur .amap-bar i { background: linear-gradient(90deg, #3d8fe0, #7cc0ff); }
   .amap-n { text-align: right; font-variant-numeric: tabular-nums; color: #fff; font-weight: 600; font-size: 13px; }
   .amap-foot { color: var(--text-3); font-size: 13px; margin: 10px 2px 0; }
   @media (max-width: 860px) {
     .amap-body { grid-template-columns: 1fr; padding: 12px; }
     .amap-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
+    .amap-list li { grid-template-columns: max-content minmax(24px, 1fr) 1.8em; padding: 5px 6px; }
+    .amap-list li.cur { grid-column: 1 / -1; }
+    .amap-city { white-space: nowrap; }
     .amap-tip { max-width: 88%; }
   }
   /* 手机上地图缩得很小，城市名看不清：去掉地图上的标签（下面的城市列表有名字和人数），点圆点或省份看小窗 */

@@ -104,11 +104,15 @@ const avatarOf = (a: any) => `images/avatars/${a.gender === 'm' ? 'male' : a.gen
       }
     </div>
 
+    <section class="people-group" id="map">
+      <SectionHead title={lang === 'zh' ? '成员分布' : 'Where We Are'} en={lang === 'zh' ? 'Where We Are' : '成员分布'} />
+      <AlumniMap lang={lang} />
+    </section>
+
     {
       alumni.length > 0 && (
         <section class="people-group" id="alumni">
           <SectionHead title={u.people.alumni} en={ui[other].people.alumni} />
-          <AlumniMap lang={lang} />
           <ul class="person-grid">
             {alumni.map((a, i) => (
               <li class="person" data-reveal style={`--d:${(i % 5) * 70}ms`}>
