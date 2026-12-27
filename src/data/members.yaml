@@ -176,11 +176,11 @@ groups:
   - role: { zh: 硕士研究生, en: Master's Students }
     # 按姓氏拼音排序
     members:
-      - { name: { zh: 冯毅冉, en: Yiran Feng }, photo: images/members/fengyiran.jpg }
-      - { name: { zh: 官世杰, en: Shijie Guan }, photo: images/members/guanshijie.jpg }
+      - { name: { zh: 冯毅冉, en: Yiran Feng }, topic: { zh: 工业缺陷根因追溯 }, photo: images/members/fengyiran.jpg }
+      - { name: { zh: 官世杰, en: Shijie Guan }, topic: { zh: 工业缺陷检测 }, photo: images/members/guanshijie.jpg }
       - { name: { zh: 冷槟全, en: Binquan Leng }, topic: { zh: 水下图像增强, en: "Underwater Image Enhancement" }, photo: images/members/lengbinquan.jpg }
-      - { name: { zh: 李尚蔚, en: Shangwei Li }, photo: images/members/lishangwei.jpg }
-      - { name: { zh: 梁巍凡, en: Weifan Liang }, photo: images/members/liangweifan.jpg }
+      - { name: { zh: 李尚蔚, en: Shangwei Li }, topic: { zh: 具身智能 }, photo: images/members/lishangwei.jpg }
+      - { name: { zh: 梁巍凡, en: Weifan Liang }, topic: { zh: 基于显示面板的根因追溯 }, photo: images/members/liangweifan.jpg }
       - { name: { zh: 廖振宇, en: Zhenyu Liao }, photo: images/members/liaozhenyu.jpg }
       - { name: { zh: 刘傲然, en: Aoran Liu }, photo: images/members/liuaoran.jpg }
       - { name: { zh: 鲁端阳, en: Duanyang Lu }, topic: { zh: 堆叠物体分拣, en: "Robotic Sorting of Stacked Objects" }, photo: images/members/luduanyang.jpg }
