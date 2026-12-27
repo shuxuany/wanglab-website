@@ -182,7 +182,7 @@ groups:
       - { name: { zh: 李尚蔚, en: Shangwei Li }, topic: { zh: 具身智能 }, photo: images/members/lishangwei.jpg }
       - { name: { zh: 梁巍凡, en: Weifan Liang }, topic: { zh: 基于显示面板的根因追溯 }, photo: images/members/liangweifan.jpg }
       - { name: { zh: 廖振宇, en: Zhenyu Liao }, topic: { zh: 强化学习奖励研究 }, photo: images/members/liaozhenyu.jpg }
-      - { name: { zh: 刘傲然, en: Aoran Liu }, topic: { zh: Agent }, photo: images/members/liuaoran.jpg }
+      - { name: { zh: 刘傲然, en: Aoran Liu }, topic: { zh: Agents }, photo: images/members/liuaoran.jpg }
       - { name: { zh: 鲁端阳, en: Duanyang Lu }, topic: { zh: 堆叠物体分拣, en: "Robotic Sorting of Stacked Objects" }, photo: images/members/luduanyang.jpg }
       - { name: { zh: 马浩然, en: Haoran Ma }, topic: { zh: 计算机视觉与大模型应用, en: "Computer Vision & Large-Model Applications" }, photo: images/members/mahaoran.jpg }
       - { name: { zh: 毛骏波, en: Junbo Mao }, topic: { zh: 强化学习 }, photo: images/members/maojunbo.jpg }
@@ -190,14 +190,14 @@ groups:
       - { name: { zh: 宁一丁, en: Yiding Ning }, topic: { zh: 工业缺陷检测, en: "Industrial Defect Detection" }, photo: images/members/ningyiding.jpg }
       - { name: { zh: 曲唐祺, en: Tangqi Qu }, topic: { zh: 可解释人工智能, en: "Explainable AI" }, photo: images/members/qutangqi.jpg }
       - { name: { zh: 宋文达, en: Wenda Song }, topic: { zh: 具身智能, en: "Embodied Intelligence" }, photo: images/members/songwenda.jpg }
-      - { name: { zh: 田浩楠, en: Haonan Tian }, topic: { zh: 人工智能, en: "Artificial Intelligence" }, photo: images/members/tianhaonan.jpg }
+      - { name: { zh: 田浩楠, en: Haonan Tian }, topic: { zh: Agents开发, en: Artificial Intelligence }, photo: images/members/tianhaonan.jpg }
       - { name: { zh: 王嘉伟, en: Jiawei Wang }, topic: { zh: 图像处理 }, photo: images/members/wangjiawei.jpg }
       - { name: { zh: 王家一, en: Jiayi Wang }, topic: { zh: 认知神经科学, en: "Cognitive Neuroscience" }, photo: images/members/wangjiayi.jpg }
       - { name: { zh: 王浦臣, en: Puchen Wang }, topic: { zh: 强化学习 }, photo: images/members/wangpucheng.jpg }
       - { name: { zh: 吴杰, en: Jie Wu }, topic: { zh: 医学影像分析, en: "Medical Image Analysis" }, photo: images/members/wujie.jpg }
       - { name: { zh: 吴文豪, en: Wenhao Wu }, topic: { zh: 强化学习 }, photo: images/members/wuwenhao.jpg }
       - { name: { zh: 许铭洋, en: Mingyang Xu }, topic: { zh: 医学影像分析, en: "Medical Image Analysis" }, photo: images/members/xumingyang.jpg }
-      - { name: { zh: 张宁玥, en: Ningyue Zhang }, photo: images/members/zhangningyue.jpg }
+      - { name: { zh: 张宁玥, en: Ningyue Zhang }, topic: { zh: 具身智能 }, photo: images/members/zhangningyue.jpg }
       - { name: { zh: 郑灏洋, en: Haoyang Zheng }, topic: { zh: 预测性维护 }, photo: images/members/zhenghaoyang.jpg }
       - { name: { zh: 朱越, en: Yue Zhu }, topic: { zh: 可解释强化学习 }, photo: images/members/zhuyue.jpg }
       - { name: { zh: 庄子建, en: Zijian Zhuang }, topic: { zh: 强化学习、Agents 开发 }, photo: images/members/zhuangzijian.jpg }
