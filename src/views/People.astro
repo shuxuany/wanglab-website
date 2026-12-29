@@ -104,11 +104,6 @@ const avatarOf = (a: any) => `images/avatars/${a.gender === 'm' ? 'male' : a.gen
       }
     </div>
 
-    <section class="people-group" id="map">
-      <SectionHead title={lang === 'zh' ? '成员分布' : 'Where We Are'} en={lang === 'zh' ? 'Where We Are' : '成员分布'} />
-      <AlumniMap lang={lang} />
-    </section>
-
     {
       alumni.length > 0 && (
         <section class="people-group" id="alumni">
@@ -128,5 +123,10 @@ const avatarOf = (a: any) => `images/avatars/${a.gender === 'm' ? 'male' : a.gen
         </section>
       )
     }
+
+    <section class="people-group" id="map">
+      <SectionHead title={lang === 'zh' ? '成员分布' : 'Where We Are'} en={lang === 'zh' ? 'Where We Are' : '成员分布'} />
+      <AlumniMap lang={lang} />
+    </section>
   </div>
 </Base>

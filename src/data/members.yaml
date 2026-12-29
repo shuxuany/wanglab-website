@@ -209,7 +209,7 @@ groups:
 #  - gender：m / f，决定卡通头像（男 / 女），不填时显示中性头像；有照片时填 photo，会替换卡通头像
 #            2026-10-29 暂按姓名猜测填写，请核对后修改
 #  - now：毕业去向（可选）；aliases：论文、专利中的其他英文写法（论文页会自动加粗）
-#  - city：所在城市（可选）。团队成员页的去向地图会从 now 里自动认城市（如「上海华为」→ 上海、「哈工大博士」→ 哈尔滨，
+#  - city：所在城市（可选）。团队成员页的去向地图会从 now 里自动认城市（如「上海华为」→ 上海、「哈工大（深圳）博士」→ 深圳，
 #          只写省份的放省会）；认不出或认错时填 city，例如 city: 深圳。城市表在 src/components/AlumniMap.astro
 alumni:
   - { name: { zh: 陈芳, en: Fang Chen }, degree: master, year: 2023, gender: f, now: { zh: 东莞华为, en: "Huawei, Dongguan" }, photo: images/alumni/chenfang.jpg }
@@ -233,7 +233,7 @@ alumni:
   - { name: { zh: 奚伟航, en: Weihang Xi }, degree: master, year: 2020, gender: m, now: { zh: 杭州阿里, en: "Alibaba, Hangzhou" }, photo: images/alumni/xiweihang.jpg }
   - { name: { zh: 胥鹏, en: Peng Xu }, degree: master, year: 2020, gender: m, now: { zh: 成都华为研究所, en: "Huawei Research Institute, Chengdu" }, photo: images/alumni/xupeng.jpg }
   - { name: { zh: 李开恒, en: Kaiheng Li }, degree: master, year: 2019, gender: m, now: { zh: 成都京东, en: "JD.com, Chengdu" }, photo: images/alumni/likaiheng.jpg }
-  - { name: { zh: 刘怡君, en: Yijun Liu }, degree: master, year: 2019, gender: f, now: { zh: 哈工大博士, en: "PhD, Harbin Institute of Technology" }, photo: images/alumni/liuyijun.jpg }
+  - { name: { zh: 刘怡君, en: Yijun Liu }, degree: master, year: 2019, gender: f, now: { zh: 哈工大（深圳）博士, en: "PhD, Harbin Institute of Technology, Shenzhen" }, photo: images/alumni/liuyijun.jpg }
   - { name: { zh: 曾浩, en: Hao Zeng }, degree: master, year: 2019, gender: m, now: { zh: 成都 Manulife, en: "Manulife, Chengdu" }, photo: images/alumni/zenghao.jpg }
   - { name: { zh: 曾仪, en: Yi Zeng }, degree: master, year: 2019, gender: f, now: { zh: 杭州vivo, en: "vivo, Hangzhou" }, photo: images/alumni/zengyi.jpg }
   - { name: { zh: 何庆东, en: Qingdong He }, degree: master, year: 2018, gender: m, now: { zh: 上海腾讯优图实验室, en: "Tencent YouTu Lab, Shanghai" }, photo: images/alumni/heqingdong.jpg }
