@@ -176,7 +176,7 @@ groups:
   - role: { zh: 硕士研究生, en: Master's Students }
     # 按姓氏拼音排序
     members:
-      - { name: { zh: 冯毅冉, en: Yiran Feng }, topic: { zh: 工业缺陷根因追溯 }, photo: images/members/fengyiran.jpg }
+      - { name: { zh: 冯毅冉, en: Yiran Feng }, topic: { zh: 工业缺陷根因追溯 }, photo: images/members/fengyiran-2942.jpg }
       - { name: { zh: 官世杰, en: Shijie Guan }, topic: { zh: 工业缺陷检测 }, photo: images/members/guanshijie.jpg }
       - { name: { zh: 冷槟全, en: Binquan Leng }, topic: { zh: 水下图像增强, en: "Underwater Image Enhancement" }, photo: images/members/lengbinquan.jpg }
       - { name: { zh: 李尚蔚, en: Shangwei Li }, topic: { zh: 具身智能 }, photo: images/members/lishangwei.jpg }
