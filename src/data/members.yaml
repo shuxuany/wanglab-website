@@ -28,7 +28,7 @@ pi:
   # 简短介绍：显示在首页轮播第一张和侧栏卡片中（详细介绍见导师页面 /people/wangzhengning/）
   summary:
     zh: 王正宁，博士，教授、博士生导师，天府绛溪实验室电磁空间前沿研究中心副主任，成都市航空航天产业联盟副秘书长。长期从事人工智能、机器学习、具身智能、图像处理与多媒体通信研究，发表学术论文 100 余篇，获授权国家发明专利 40 余项，研究成果应用于民航机场监视、工业视觉检测等领域。
-    en: Zhengning Wang, Ph.D., is a Professor and doctoral supervisor, Deputy Director of the Electromagnetic Space Frontier Research Center at Tianfu Jiangxi Laboratory, and Deputy Secretary-General of the Chengdu Aerospace Industry Alliance. He works on artificial intelligence, machine learning, embodied intelligence, image processing and multimedia communication, has published more than 100 papers and holds more than 40 granted Chinese invention patents, with results applied in airport surveillance and industrial visual inspection.
+    en: Zhengning Wang, Ph.D., is a Professor and doctoral supervisor, Deputy Director of the Electromagnetic Space Frontier Research Center at Tianfu Jiangxi Laboratory, and Deputy Secretary-General of the Chengdu Aerospace Industry Alliance. He works on AI, embodied intelligence and image processing, with 100+ papers and 40+ granted Chinese patents, applied in airport surveillance and industrial inspection.
   # 简介：2026-10-20 根据课题组提供的个人简历（2025-09 版）、研究成果详表和成都市航空航天产业联盟专家介绍整理
   bio:
     zh: |
@@ -117,8 +117,12 @@ pi:
       desc:
         zh: 研究点云三维目标检测（SVGA-Net）、双目与激光雷达融合检测、事件相机光流与网格流估计、带宽受限条件下的空中边缘感知与可通行性建图，以及基于自监督视觉表征的世界模型，打通从感知、预测到控制的链路，服务于无人系统与低空智能。
         en: 3D object detection from point clouds (SVGA-Net), stereo–LiDAR fusion, optical flow and meshflow estimation from event cameras, bandwidth-constrained aerial edge perception and traversability mapping, and world models built on self-supervised visual representations — linking perception, prediction and control for unmanned systems and low-altitude intelligence.
-  # 代表性论文（按标题匹配 publications.yaml；取自个人简历「近 5 年代表性论文」）
+  # 代表性论文（按标题匹配 publications.yaml；取自个人简历「近 5 年代表性论文」，2026-12-30 补上 TPAMI、两篇 MedIA 和 L-DSTNet）
   representative:
+    - "Learning Efficient Meshflow and Optical Flow From Event Cameras"
+    - "Enhanced multimodal MRI classification of schizophrenia through cross-attention graph neural networks"
+    - "L-DSTNet: Link-Level Dual-Pathway Spatio-Temporal Network for Sparse Urban Traffic Prediction"
+    - "Fine-scale striatal parcellation using diffusion MRI tractography and graph neural networks"
     - "MTDA-STGCN: Modern Temporal and Dual-Attention-Based Spatiotemporal Graph Convolutional Network for 4D Trajectory Prediction"
     - "LPUDC: A Laplacian pyramid neural network for restoring images from under-display cameras"
     - "Investigating the relationship between brain age and Alzheimer's disease"
@@ -132,8 +136,8 @@ pi:
     - "DeepOIS: Gyroscope-Guided Deep Optical Image Stabilizer Compensation"
     - "SVGA-Net: Sparse Voxel-Graph Attention Network for 3D Object Detection from Point Clouds"
     - "OAENet: Oriented attention ensemble for accurate facial expression recognition"
-  # Google 学术数据（截图日期 2025-08，更新时改这里）
-  scholar: { citations: 958, h_index: 16, i10: 27, date: 2025-08 }
+  # Google 学术数据（2026-12-30 查公开主页，更新时改这里）
+  scholar: { citations: 1314, h_index: 18, i10: 30, date: 2026-12 }
 
 groups:
   # 2026-10-20 按「课题组图片/个人图片」更新：照片与研究方向来自文件名；入学年份待补充（填 since: 2023 这样的年份即可）
@@ -176,31 +180,31 @@ groups:
   - role: { zh: 硕士研究生, en: Master's Students }
     # 按姓氏拼音排序
     members:
-      - { name: { zh: 冯毅冉, en: Yiran Feng }, topic: { zh: 工业缺陷根因追溯 }, photo: images/members/fengyiran-2942.jpg }
-      - { name: { zh: 官世杰, en: Shijie Guan }, topic: { zh: 工业缺陷检测 }, photo: images/members/guanshijie.jpg }
+      - { name: { zh: 冯毅冉, en: Yiran Feng }, topic: { zh: 工业缺陷根因追溯, en: "Root-Cause Analysis of Industrial Defects" }, photo: images/members/fengyiran-2942.jpg }
+      - { name: { zh: 官世杰, en: Shijie Guan }, topic: { zh: 工业缺陷检测, en: "Industrial Defect Detection" }, photo: images/members/guanshijie.jpg }
       - { name: { zh: 冷槟全, en: Binquan Leng }, topic: { zh: 水下图像增强, en: "Underwater Image Enhancement" }, photo: images/members/lengbinquan.jpg }
-      - { name: { zh: 李尚蔚, en: Shangwei Li }, topic: { zh: 具身智能 }, photo: images/members/lishangwei.jpg }
-      - { name: { zh: 梁巍凡, en: Weifan Liang }, topic: { zh: 基于显示面板的根因追溯 }, photo: images/members/liangweifan.jpg }
-      - { name: { zh: 廖振宇, en: Zhenyu Liao }, topic: { zh: 强化学习奖励研究 }, photo: images/members/liaozhenyu.jpg }
+      - { name: { zh: 李尚蔚, en: Shangwei Li }, topic: { zh: 具身智能, en: "Embodied Intelligence" }, photo: images/members/lishangwei.jpg }
+      - { name: { zh: 梁巍凡, en: Weifan Liang }, topic: { zh: 基于显示面板的根因追溯, en: "Root-Cause Analysis for Display Panels" }, photo: images/members/liangweifan.jpg }
+      - { name: { zh: 廖振宇, en: Zhenyu Liao }, topic: { zh: 强化学习奖励研究, en: "Reward Design in Reinforcement Learning" }, photo: images/members/liaozhenyu.jpg }
       - { name: { zh: 刘傲然, en: Aoran Liu }, topic: { zh: Agents }, photo: images/members/liuaoran.jpg }
       - { name: { zh: 鲁端阳, en: Duanyang Lu }, topic: { zh: 堆叠物体分拣, en: "Robotic Sorting of Stacked Objects" }, photo: images/members/luduanyang.jpg }
       - { name: { zh: 马浩然, en: Haoran Ma }, topic: { zh: 计算机视觉与大模型应用, en: "Computer Vision & Large-Model Applications" }, photo: images/members/mahaoran.jpg }
-      - { name: { zh: 毛骏波, en: Junbo Mao }, topic: { zh: 强化学习 }, photo: images/members/maojunbo.jpg }
+      - { name: { zh: 毛骏波, en: Junbo Mao }, topic: { zh: 强化学习, en: "Reinforcement Learning" }, photo: images/members/maojunbo.jpg }
       - { name: { zh: 穆佳欣, en: Jiaxin Mu }, topic: { zh: 反无人机, en: "Counter-UAV" }, photo: images/members/mujiaxin.jpg }
       - { name: { zh: 宁一丁, en: Yiding Ning }, topic: { zh: 工业缺陷检测, en: "Industrial Defect Detection" }, photo: images/members/ningyiding.jpg }
       - { name: { zh: 曲唐祺, en: Tangqi Qu }, topic: { zh: 可解释人工智能, en: "Explainable AI" }, photo: images/members/qutangqi.jpg }
       - { name: { zh: 宋文达, en: Wenda Song }, topic: { zh: 具身智能, en: "Embodied Intelligence" }, photo: images/members/songwenda.jpg }
-      - { name: { zh: 田浩楠, en: Haonan Tian }, topic: { zh: Agents开发, en: Artificial Intelligence }, photo: images/members/tianhaonan.jpg }
-      - { name: { zh: 王嘉伟, en: Jiawei Wang }, topic: { zh: 图像处理 }, photo: images/members/wangjiawei.jpg }
+      - { name: { zh: 田浩楠, en: Haonan Tian }, topic: { zh: Agents开发, en: "AI Agent Development" }, photo: images/members/tianhaonan.jpg }
+      - { name: { zh: 王嘉伟, en: Jiawei Wang }, topic: { zh: 图像处理, en: "Image Processing" }, photo: images/members/wangjiawei.jpg }
       - { name: { zh: 王家一, en: Jiayi Wang }, topic: { zh: 认知神经科学, en: "Cognitive Neuroscience" }, photo: images/members/wangjiayi.jpg }
-      - { name: { zh: 王浦臣, en: Puchen Wang }, topic: { zh: 强化学习 }, photo: images/members/wangpucheng.jpg }
+      - { name: { zh: 王浦臣, en: Puchen Wang }, topic: { zh: 强化学习, en: "Reinforcement Learning" }, photo: images/members/wangpucheng.jpg }
       - { name: { zh: 吴杰, en: Jie Wu }, topic: { zh: 医学影像分析, en: "Medical Image Analysis" }, photo: images/members/wujie.jpg }
-      - { name: { zh: 吴文豪, en: Wenhao Wu }, topic: { zh: 强化学习 }, photo: images/members/wuwenhao.jpg }
+      - { name: { zh: 吴文豪, en: Wenhao Wu }, topic: { zh: 强化学习, en: "Reinforcement Learning" }, photo: images/members/wuwenhao.jpg }
       - { name: { zh: 许铭洋, en: Mingyang Xu }, topic: { zh: 医学影像分析, en: "Medical Image Analysis" }, photo: images/members/xumingyang.jpg }
-      - { name: { zh: 张宁玥, en: Ningyue Zhang }, topic: { zh: 具身智能 }, photo: images/members/zhangningyue.jpg }
-      - { name: { zh: 郑灏洋, en: Haoyang Zheng }, topic: { zh: 预测性维护 }, photo: images/members/zhenghaoyang.jpg }
-      - { name: { zh: 朱越, en: Yue Zhu }, topic: { zh: 可解释强化学习 }, photo: images/members/zhuyue.jpg }
-      - { name: { zh: 庄子建, en: Zijian Zhuang }, topic: { zh: 强化学习、Agents 开发 }, photo: images/members/zhuangzijian.jpg }
+      - { name: { zh: 张宁玥, en: Ningyue Zhang }, topic: { zh: 具身智能, en: "Embodied Intelligence" }, photo: images/members/zhangningyue.jpg }
+      - { name: { zh: 郑灏洋, en: Haoyang Zheng }, topic: { zh: 预测性维护, en: "Predictive Maintenance" }, photo: images/members/zhenghaoyang.jpg }
+      - { name: { zh: 朱越, en: Yue Zhu }, topic: { zh: 可解释强化学习, en: "Explainable Reinforcement Learning" }, photo: images/members/zhuyue.jpg }
+      - { name: { zh: 庄子建, en: Zijian Zhuang }, topic: { zh: 强化学习、Agents 开发, en: "Reinforcement Learning & AI Agents" }, photo: images/members/zhuangzijian.jpg }
 
 # 毕业校友：2026-10-27 按研究生系统导出的《导师所带学生》名单整理（学籍状态为「毕业」；放弃入学的未列入；
 # 硕博连读的邹亿仙（2026-12-01）、孙铁成（2026-12-10）按课题组要求列入），

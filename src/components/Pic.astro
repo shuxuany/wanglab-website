@@ -1,0 +1,29 @@
+---
+// 照片、相册封面、论文结构图：有小图（tools/thumbs.mjs 生成的 WebP）时让浏览器按屏幕选一张，
+// 小图还没生成或浏览器不支持 WebP 时用原图。sizes 写图片实际显示的宽度，写大了手机会多下载。
+import { asset, smallSet } from '../lib/site';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes: string;
+  /** 原图比最宽的小图还宽时，高清大屏可以用原图（相册封面用） */
+  original?: boolean;
+  loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
+}
+const { src, sizes, original = false, ...rest } = Astro.props;
+const set = smallSet(src, original);
+---
+
+{
+  set ? (
+    <picture>
+      <source type="image/webp" srcset={set} sizes={sizes} />
+      <img src={asset(src)} {...rest} />
+    </picture>
+  ) : (
+    <img src={asset(src)} {...rest} />
+  )
+}

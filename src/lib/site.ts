@@ -14,6 +14,7 @@ import lifeRaw from '../data/life.yaml?raw';
 import projectsRaw from '../data/projects.yaml?raw';
 import awardsRaw from '../data/awards.yaml?raw';
 import exchangeRaw from '../data/exchange.yaml?raw';
+import { findSmall } from './small-images.mjs';
 
 export type Lang = 'zh' | 'en';
 /** 双语文本：可以是普通字符串，也可以是 { zh, en } */
@@ -229,15 +230,29 @@ export function href(path: string, lang: Lang): string {
   return `${BASE}${prefix}/${clean ? `${clean}/` : ''}`;
 }
 
-/** public/ 下的静态文件链接；外部链接原样返回 */
-// 相册封面：有 tools/thumbs.mjs 生成的 960px 缩略图时给 srcset，浏览器按屏幕和显示尺寸选缩略图或原图
-export function coverImage(path?: string): { src: string; srcset?: string } {
-  if (!path) return { src: '' };
-  const thumb = path.replace(/^(images\/life\/.+\/)([^/]+)$/, '$1thumb/$2');
-  if (thumb !== path && existsSync(joinPath(process.cwd(), 'public', thumb))) return { src: asset(thumb), srcset: `${asset(thumb)} 960w, ${asset(path)} 1600w` };
-  return { src: asset(path) };
+const PUBLIC = joinPath(process.cwd(), 'public');
+
+/**
+ * 小图（tools/thumbs.mjs 生成的 WebP）的 srcset；还没生成时返回空字符串，页面用原图。
+ * original：原图比最宽的小图还宽时也列进去，给高清大屏用
+ */
+export function smallSet(path?: string, original = false): string {
+  const small = path ? findSmall(PUBLIC, path) : [];
+  if (!small.length) return '';
+  const full = original ? imageSize(path)?.width ?? 0 : 0;
+  if (full > small[small.length - 1].width) small.push({ path: path!, width: full });
+  return small.map((s) => `${asset(s.path)} ${s.width}w`).join(', ');
 }
 
+/** 校园照片（刊头、子页面标题带）的三种宽度，写成 CSS 变量；用哪一张由 refine.css 按屏幕决定。没有小图时都是原图 */
+export function campusVars(path: string): string {
+  const full = imageSize(path)?.width ?? 0;
+  const all = [...findSmall(PUBLIC, path), { path, width: full }];
+  const pick = (w: number) => (all.find((s) => s.width >= Math.min(w, full)) ?? all[all.length - 1]).path;
+  return [['m', 1200], ['l', 1920], ['xl', 2880]].map(([k, w]) => `--campus-${k}:url('${asset(pick(w as number))}')`).join(';');
+}
+
+/** public/ 下的静态文件链接；外部链接原样返回 */
 export function asset(path?: string): string {
   if (!path) return '';
   if (/^(https?:)?\/\//.test(path)) return path;

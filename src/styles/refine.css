@@ -546,8 +546,9 @@
   margin-right: 5px;
 }
 
-/* 首页轮播：研究方向有真实配图（research.yaml 的 image）时代替动态插画，和插画一样铺满并缓慢推近 */
-.slide-art img {
+/* 首页轮播：研究方向有真实配图（research.yaml 的 image）时代替动态插画，和插画一样铺满并缓慢推近。
+   论文结构图（.slide-figure）不推近：放大后会伸出白色卡片 */
+.slide-art:not(.slide-figure) img {
   display: block;
   width: 100%;
   height: 100%;
@@ -555,6 +556,126 @@
   transform: scale(1.04);
 }
 
-.slide.is-active .slide-art img {
+.slide.is-active .slide-art:not(.slide-figure) img {
   animation: kenburns 8s linear forwards;
+}
+
+/* ---------- 图片按屏幕下载（2026-12-30） ---------- */
+
+/* Pic.astro 的 <picture> 只负责选图，不参与排版，图片仍按原来的父元素摆放 */
+picture {
+  display: contents;
+}
+
+/* 校园照片：几种宽度由 site.ts 的 campusVars 给出，这里按屏幕选一张。刊头和子页面标题带用同一张，只下载一次 */
+.masthead.has-photo,
+.page-title.has-photo {
+  --campus: var(--campus-xl);
+}
+
+@media (max-width: 1024px), (max-width: 1660px) and (max-resolution: 1.1dppx) {
+  .masthead.has-photo,
+  .page-title.has-photo {
+    --campus: var(--campus-l);
+  }
+}
+
+@media (max-width: 760px) {
+  .masthead.has-photo,
+  .page-title.has-photo {
+    --campus: var(--campus-m);
+  }
+}
+
+/* 首页轮播：还没快轮到的幻灯片不显示图片，懒加载的图就不会下载；is-near、is-waiting 由 Home.astro 的脚本加 */
+.slide:not(.is-active, .is-near) img[loading='lazy'] {
+  display: none;
+}
+
+.slide .slide-figure.is-waiting figure {
+  visibility: hidden;
+  animation: none;
+}
+
+/* ---------- 英文首页第一张（2026-12-30）：英文简介和研究兴趣比中文长，收紧行距和标签，让整张都放得下。中文版不受影响 ---------- */
+html[lang='en'] .slide-pi-bio {
+  line-height: 1.6;
+  text-wrap: pretty;
+  -webkit-line-clamp: 14;
+}
+
+html[lang='en'] .slide-pi-links svg {
+  flex: none;
+}
+
+/* 1280px 起：照片 | 简介 | 研究兴趣 三栏，右侧卡片收紧 */
+@media (min-width: 1280px) {
+  html[lang='en'] .slide-pi {
+    padding-block: 32px 58px;
+  }
+
+  html[lang='en'] .slide-pi-aside {
+    gap: 11px;
+    padding: 18px 20px 16px;
+  }
+
+  html[lang='en'] .slide-pi-tags {
+    gap: 6px;
+  }
+
+  html[lang='en'] .slide-pi-tags li {
+    padding: 3px 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  html[lang='en'] .slide-pi-links {
+    padding-top: 11px;
+    line-height: 1.5;
+  }
+}
+
+/* 900～1279px 放不下三栏：研究兴趣改成简介下面的一行字，轮播框略加高 */
+@media (min-width: 900px) and (max-width: 1279px) {
+  html[lang='en'] .slider {
+    height: 500px;
+  }
+
+  html[lang='en'] .slide-pi {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 44px;
+    padding: 32px 56px 62px;
+  }
+
+  html[lang='en'] .slide-pi-aside {
+    display: none;
+  }
+
+  html[lang='en'] .slide-pi-interests {
+    display: block;
+    line-height: 1.6;
+  }
+
+  html[lang='en'] .slide-pi-actions {
+    margin-top: 18px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1023px) {
+  html[lang='en'] .slider {
+    height: 530px;
+  }
+}
+
+/* 很窄的手机：简介行数更多，轮播框加高 */
+@media (max-width: 380px) {
+  html[lang='en'] .slider {
+    height: 700px;
+  }
+}
+
+@media (max-width: 350px) {
+  html[lang='en'] .slider {
+    height: 780px;
+  }
 }

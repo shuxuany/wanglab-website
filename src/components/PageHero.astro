@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import NetCanvas from './NetCanvas.astro';
-import { site, asset, href, type Lang } from '../lib/site';
+import { site, campusVars, href, type Lang } from '../lib/site';
 import { ui } from '../lib/i18n';
 
 interface Props {
@@ -16,10 +16,10 @@ interface Props {
 }
 const { eyebrow, title, desc, lang = 'zh', parent } = Astro.props;
 const u = ui[lang];
-const photo = site.masthead_image && existsSync(join(process.cwd(), 'public', site.masthead_image)) ? asset(site.masthead_image) : '';
+const photo = site.masthead_image && existsSync(join(process.cwd(), 'public', site.masthead_image)) ? campusVars(site.masthead_image) : '';
 ---
 
-<section class:list={['page-title', { 'has-photo': photo }]} style={photo ? `--pt-img:url('${photo}')` : undefined}>
+<section class:list={['page-title', { 'has-photo': photo }]} style={photo || undefined}>
   <NetCanvas density={0.45} theme={photo ? 'dark' : 'light'} />
   <div class="container page-title-inner">
     <nav class="crumbs" aria-label={u.a11y.breadcrumb}>

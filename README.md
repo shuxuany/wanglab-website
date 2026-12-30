@@ -76,6 +76,8 @@ npm run dev
 
 图片水印：`public/images/` 下的照片都带浅色「VCID Lab」平铺水印，由 `npm run watermark` 从 `assets/originals/`（未加水印的原图，不提交到 Git）生成。新增或替换照片时，把原图放进 `assets/originals/` 的对应位置再运行该命令；要换水印文字，改 `site.yaml` 里的 `watermark.text` 后重新运行。
 
+小图：为了让手机少下载，成员和校友照片、相册封面、论文结构图、刊头照片都另有几种宽度的 WebP 小图，放在原图旁边的 `thumb/` 文件夹里，由 `npm run thumbs` 从 `public/images/` 里带水印的图片生成（`npm run watermark` 之后和门户发布前会自动运行）。直接往 `public/images/` 里换了照片时，运行一次 `npm run thumbs` 并把 `thumb/` 一起提交；忘了运行也不会显示错，页面会先用原图。`thumb/` 里的文件不要手动改，宽度和质量在 `src/lib/small-images.mjs` 里设置。
+
 其他：
 
 - 按钮、导航等固定文字在 `src/lib/i18n.ts`

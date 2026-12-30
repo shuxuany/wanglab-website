@@ -434,7 +434,7 @@ main {
   inset: 0;
   z-index: -2;
   /* 略微放大并靠左对齐，让照片中央的图书馆完整落在刊头中右侧 */
-  background: var(--mast-img) 0% 44% / 115% auto no-repeat;
+  background: var(--campus) 0% 44% / 115% auto no-repeat;
   transform-origin: 60% 50%;
   animation: mast-zoom 24s ease-out both;
 }

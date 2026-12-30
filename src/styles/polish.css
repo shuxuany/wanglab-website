@@ -383,7 +383,7 @@
   color: #fff;
   background:
     linear-gradient(100deg, rgba(7, 26, 51, 0.95) 0%, rgba(10, 35, 66, 0.86) 42%, rgba(11, 94, 178, 0.45) 100%),
-    var(--pt-img) center 55% / cover no-repeat;
+    var(--campus) center 55% / cover no-repeat;
 }
 
 .page-title.has-photo .page-title-inner {

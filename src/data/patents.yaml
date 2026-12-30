@@ -29,9 +29,11 @@
   inventors:
     zh: [王正宁, 石镇瑜, 匡育衡, 张毓丁, 曲唐祺, 廖振宇]
     en: [Zhengning Wang, Zhenyu Shi, Yuheng Kuang, Yuding Zhang, Tangqi Qu, Zhenyu Liao]
+  number: CN123014061A
   app_no: "202510554246.1"
   filed: 2025-04-29
-  status: accepted
+  published: 2026-10-30
+  status: published
   topic: { zh: "可解释强化学习", en: "Explainable RL" }
   category: unmanned
 

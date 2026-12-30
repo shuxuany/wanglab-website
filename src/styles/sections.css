@@ -486,6 +486,7 @@ html.lenis body {
   }
 
   .has-figure .slide-title {
+    align-self: start; /* 不被网格拉高，否则第三行后面会露出半行 */
     display: -webkit-box;
     overflow: hidden;
     -webkit-line-clamp: 3;

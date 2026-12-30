@@ -55,7 +55,7 @@
   badge: { zh: 预印本, en: Preprint }
 
 - title: "Bandwidth-Constrained Aerial Edge Perception for Ground Traversability Mapping over Digital Links"
-  authors: ["Ziheng Liu", "Yao Li", "Yongqiang Jia", "Fanqiang Lin", "Zhengning Wang", "Shaoqin Yuan"]
+  authors: ["Ziheng Liu", "Yao Li", "Yong Jia", "Fanqiang Lin", "Zhengning Wang", "Shaoqin Yuan"]
   venue: "Electronics"
   year: 2026
   topic: { zh: "空地协同感知", en: "Air–ground perception" }
@@ -96,7 +96,7 @@
   badge: { zh: 预印本, en: Preprint }
 
 - title: "R²MoE: Redundancy-Removal Mixture of Experts for Lifelong Concept Learning"
-  authors: ["Xiaohan Guo", "Yusong Cai", "Zejia Liu", "Zhengning Wang", "Lili Pan", "Hongliang Li"]
+  authors: ["Xiaohan Guo", "Yusong Cai", "Zejia Liu", "Haoning Yang", "Zhengning Wang", "Lili Pan", "Hongliang Li"]
   venue: "IEEE Transactions on Multimedia"
   short: "IEEE TMM"
   year: 2026
@@ -162,7 +162,7 @@
   doi: "10.1016/j.neucom.2025.131442"
 
 - title: "NS-RSVQA: Neuro-Symbolic Method for Explainable Remote Sensing Visual Question Answer"
-  authors: ["Zhenni Zeng", "Fanman Meng", "Runtong Zhang", "Chunjin Yang", "Xiwei Zhang", "Yuheng Kuang", "Zhengning Wang", "Yongjie Li"]
+  authors: ["Zhenni Zeng", "Fanman Meng", "Runtong Zhang", "Chunjin Yang", "Xiwei Zhang", "Yuheng Kuang", "Zhengning Wang", "Hui Li"]
   venue: "IEEE International Geoscience and Remote Sensing Symposium (IGARSS)"
   short: "IGARSS"
   year: 2025
@@ -171,7 +171,7 @@
   doi: "10.1109/igarss55030.2025.11243610"
 
 - title: "Investigating the relationship between brain age and Alzheimer's disease: A deep learning approach with multimodal MRI"
-  authors: ["Zhengning Wang", "Jiaxin Liu", "Fang Chen", "Will Ke Wang", "Yuhang Xu", "Fengmei Lu", "Yanling Li", "Jingjing Gao"]
+  authors: ["Zhengning Wang", "Jiaxin Liu", "Fang Chen", "Ke Wang", "Yuhang Xu", "Fengmei Lu", "Yanling Li", "Jingjing Gao"]
   venue: "Biomedical Signal Processing and Control"
   short: "BSPC"
   year: 2025
@@ -193,7 +193,7 @@
   doi: "10.1109/tvlsi.2025.3559389"
 
 - title: "A High Accuracy and Ultra-Low Energy Environmental Sound Recognition Processor with Progressive Spectrogram Processing and Adaptive Weight Clustering Based Online Learning"
-  authors: ["Lujie Peng", "Xiben Jiao", "Zhiyi Chen", "Junyu Yang", "Rui Hong", "Longke Yan", "Long Yu", "Xiao Chen", "Xiaoyu Miao", "Zheng Wang", "Zhengning Wang", "Liang Zhou", "Liang Chang", "Shanshan Liu", "Tae Hyoung Kim", "Jun Zhou"]
+  authors: ["Lujie Peng", "Xiben Jiao", "Zhiyi Chen", "Junyu Yang", "Rui Hong", "Longke Yan", "Yu Long", "Xiao Chen", "Xiaoyu Miao", "Zheng Wang", "Zhengning Wang", "Liang Zhou", "Liang Chang", "Shanshan Liu", "Tae Hyoung Kim", "Jun Zhou"]
   venue: "IEEE Custom Integrated Circuits Conference (CICC)"
   short: "CICC"
   year: 2025
@@ -212,7 +212,7 @@
   doi: "10.1016/j.displa.2025.103046"
 
 - title: "Graph Neural Networks and Multimodal DTI Features for Schizophrenia Classification: Insights from Brain Network Analysis and Gene Expression"
-  authors: ["Jingjing Gao", "Heping Tang", "Zhengning Wang", "Yanling Li", "Na Luo", "Ming Xing Song", "Sangma Xie", "Weiyang Shi", "Hao Yan", "Lin Lü", "Jun Yan", "Peng Li", "Yuqing Song", "Jun Chen", "Yunchun Chen", "Huaning Wang", "Wenming Liu", "Zhigang Li", "Hua Guo", "Ping Wan", "Luxian Lv", "Yongfeng Yang", "Huiling Wang", "Hongxing Zhang", "Huawang Wu", "Yuping Ning", "Dai Zhang", "Tianzi Jiang"]
+  authors: ["Jingjing Gao", "Heping Tang", "Zhengning Wang", "Yanling Li", "Na Luo", "Ming Song", "Sangma Xie", "Weiyang Shi", "Hao Yan", "Lin Lu", "Jun Yan", "Peng Li", "Yuqing Song", "Jun Chen", "Yunchun Chen", "Huaning Wang", "Wenming Liu", "Zhigang Li", "Hua Guo", "Ping Wan", "Luxian Lv", "Yongfeng Yang", "Huiling Wang", "Hongxing Zhang", "Huawang Wu", "Yuping Ning", "Dai Zhang", "Tianzi Jiang"]
   venue: "Neuroscience Bulletin"
   short: "Neurosci. Bull."
   year: 2025
@@ -277,7 +277,7 @@
     en: "Merges optical flow with bitstream motion vectors into a 'reconstruction flow' that aligns neighboring frames in a recurrent network, outperforming prior methods on MFQE2.0."
 
 - title: "Exploring Schizophrenia Classification Through Multimodal MRI and Deep Graph Neural Networks: Unveiling Brain Region-Specific Weight Discrepancies and Their Association With Cell-Type Specific Transcriptomic Features"
-  authors: ["Jingjing Gao", "Maomin Qian", "Zhengning Wang", "Yanling Li", "Na Luo", "Sangma Xie", "Weiyang Shi", "Peng Li", "Jun Chen", "Yunchun Chen", "Huaning Wang", "Wenming Liu", "Zhigang Li", "Yongfeng Yang", "Hua Guo", "Ping Wan", "Luxian Lv", "Lin Lü", "Jun Yan", "Yuqing Song", "Huiling Wang", "Hongxing Zhang", "Huawang Wu", "Yuping Ning", "Yuhui Du", "Yuqi Cheng", "Jian Xu", "Xiufeng Xu", "Dai Zhang", "Tianzai Jiang"]
+  authors: ["Jingjing Gao", "Maomin Qian", "Zhengning Wang", "Yanling Li", "Na Luo", "Sangma Xie", "Weiyang Shi", "Peng Li", "Jun Chen", "Yunchun Chen", "Huaning Wang", "Wenming Liu", "Zhigang Li", "Yongfeng Yang", "Hua Guo", "Ping Wan", "Luxian Lv", "Lin Lu", "Jun Yan", "Yuqing Song", "Huiling Wang", "Hongxing Zhang", "Huawang Wu", "Yuping Ning", "Yuhui Du", "Yuqi Cheng", "Jian Xu", "Xiufeng Xu", "Dai Zhang", "Tianzai Jiang"]
   venue: "Schizophrenia Bulletin"
   short: "Schizophr. Bull."
   year: 2024
@@ -471,14 +471,14 @@
     en: "OAENet pipeline: maintenance branch + attention branch (Fig. 1)"
 
 - title: "A Light-Weighted Network for Facial Landmark Detection via Combined Heatmap and Coordinate Regression"
-  authors: ["Zhengning Wang", "Longfei Feng", "Fanwei Zeng", "Guang Wei Hu", "Xiang Zhang", "Xia Fu Lv", "Fengjun Zhang"]
+  authors: ["Zhengning Wang", "Longfei Feng", "Fanwei Zeng", "Guang Hu", "Xiang Zhang", "Xia Lv", "Fengjun Zhang"]
   venue: "IEEE International Conference on Multimedia and Expo (ICME)"
   short: "ICME"
   year: 2019
   topic: { zh: "人脸关键点检测", en: "Facial landmark detection" }
   category: face
   ccf: B
-  volume: "238, 314–319"
+  volume: "314–319"
   doi: "10.1109/icme.2019.00062"
 
 - title: "Robust Heart Rate Monitoring for Quasi-Periodic Motions by Wrist-Type PPG Signals"
@@ -516,7 +516,7 @@
   doi: "10.1109/tip.2017.2779601"
 
 - title: "Fast single image dehazing based on color cube constraint"
-  authors: ["Elisee A Kponou", "Zhengning Wang", "Ping Wei", "Min Hua Wu"]
+  authors: ["Elisee A Kponou", "Zhengning Wang", "Ping Wei", "Min Wu"]
   venue: "IEEE International Conference on Communication Technology (ICCT)"
   year: 2017
   topic: { zh: "图像去雾", en: "Image dehazing" }
@@ -529,7 +529,7 @@
   year: 2017
   topic: { zh: "图像去雾", en: "Image dehazing" }
   category: enhance
-  volume: "33, 106–110"
+  volume: "106–110"
   doi: "10.1109/siprocess.2017.8124515"
 
 - title: "Long-Distance/Environment Face Image Enhancement Method for Recognition"
@@ -827,7 +827,7 @@
   doi: "10.1007/978-3-540-72586-2_8"
 
 - title: "Residual Texture Based Fast Block-Size Selection for Inter-Frame Coding in H.264/AVC"
-  authors: ["Zhengning Wang", "Qiang Peng", "Yong Gang Zeng"]
+  authors: ["Zhengning Wang", "Qiang Peng", "Yong Zeng"]
   venue: "International Conference on Parallel and Distributed Computing, Applications and Technologies (PDCAT)"
   year: 2005
   topic: { zh: "视频编码", en: "Video coding" }
@@ -947,7 +947,7 @@
 # ---------- 2026-10-20 全文检索补充（OpenAlex / Google 学术主页 / Crossref / Semantic Scholar） ----------
 
 - title: "Graphene Terahertz Absorber Driven by Electric Dipole Resonance for Tunable Switching and Sensing"
-  authors: ["H. Q. Yang", "Kele Chen", "Zhengning Wang"]
+  authors: ["Hao Yang", "Kele Chen", "Zhengning Wang"]
   venue: "physica status solidi (RRL) – Rapid Research Letters"
   short: "pss RRL"
   year: 2026

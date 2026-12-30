@@ -4,7 +4,8 @@ import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Icon from '../components/Icon.astro';
 import AlumniMap from '../components/AlumniMap.astro';
-import { site, pi, groups, alumni, t, list, asset, href, initials, avatarColors, paragraphs, type Lang } from '../lib/site';
+import Pic from '../components/Pic.astro';
+import { site, pi, groups, alumni, t, list, href, initials, avatarColors, paragraphs, type Lang } from '../lib/site';
 import { ui } from '../lib/i18n';
 
 interface Props {
@@ -18,6 +19,8 @@ const tile = (name: any) => {
   const [c1, c2] = avatarColors(t(name, 'en'));
   return `--c1:${c1};--c2:${c2}`;
 };
+// 照片显示宽度：371px 以下的手机每行一张，再宽的手机每行两张，电脑上每张约 230px（框比照片瘦高，铺满时照片略宽）
+const personSizes = '(max-width: 371px) 100vw, (max-width: 480px) calc(50vw - 14px), 245px';
 // 毕业校友没有照片时用卡通半身像：members.yaml 中 gender 为 m / f 时分男女，不填时为中性头像
 const avatarOf = (a: any) => `images/avatars/${a.gender === 'm' ? 'male' : a.gender === 'f' ? 'female' : 'default'}.svg`;
 ---
@@ -29,7 +32,7 @@ const avatarOf = (a: any) => `images/avatars/${a.gender === 'm' ? 'male' : a.gen
     <SectionHead title={u.people.pi} en="Principal Investigator" id="pi" />
     <article class="pi-block" data-reveal>
       <div class="pi-photo" style={tile(pi.name)}>
-        {pi.photo ? <img src={asset(pi.photo)} alt={t(pi.name, lang)} /> : <span aria-hidden="true">{initials(pi.name, lang)}</span>}
+        {pi.photo ? <Pic src={pi.photo} sizes="240px" alt={t(pi.name, lang)} /> : <span aria-hidden="true">{initials(pi.name, lang)}</span>}
       </div>
       <div class="pi-info">
         <h2 class="pi-name">
@@ -86,7 +89,7 @@ const avatarOf = (a: any) => `images/avatars/${a.gender === 'm' ? 'male' : a.gen
               {g.members.map((m, i) => (
                 <li class="person" data-reveal style={`--d:${(i % 5) * 70}ms`}>
                   <div class="person-photo" style={tile(m.name)}>
-                    {m.photo ? <img src={asset(m.photo)} alt={t(m.name, lang)} loading="lazy" /> : <span aria-hidden="true">{initials(m.name, lang)}</span>}
+                    {m.photo ? <Pic src={m.photo} sizes={personSizes} alt={t(m.name, lang)} loading="lazy" /> : <span aria-hidden="true">{initials(m.name, lang)}</span>}
                   </div>
                   <p class="person-name">{t(m.name, lang)}</p>
                   {m.since && <p class="person-meta">{u.people.since(m.since)}</p>}
@@ -112,7 +115,7 @@ const avatarOf = (a: any) => `images/avatars/${a.gender === 'm' ? 'male' : a.gen
             {alumni.map((a, i) => (
               <li class="person" data-reveal style={`--d:${(i % 5) * 70}ms`}>
                 <div class="person-photo" style={tile(a.name)}>
-                  <img src={asset(a.photo || avatarOf(a))} alt={a.photo ? t(a.name, lang) : ''} loading="lazy" />
+                  <Pic src={a.photo || avatarOf(a)} sizes={personSizes} alt={a.photo ? t(a.name, lang) : ''} loading="lazy" />
                 </div>
                 <p class="person-name">{t(a.name, lang)}</p>
                 <p class="person-meta">{u.people.cohort(a.year, a.degree)}</p>

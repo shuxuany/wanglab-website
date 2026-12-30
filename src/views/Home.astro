@@ -5,6 +5,7 @@ import SectionHead from '../components/SectionHead.astro';
 import NetCanvas from '../components/NetCanvas.astro';
 import Avatar from '../components/Avatar.astro';
 import DirectionArt from '../components/DirectionArt.astro';
+import Pic from '../components/Pic.astro';
 import {
   site,
   research,
@@ -20,7 +21,6 @@ import {
   list,
   href,
   asset,
-  coverImage,
   paragraphs,
   formatDate,
   dateParts,
@@ -118,7 +118,7 @@ const lifeTeaser = life
         <!-- 第一张：导师个人介绍（参考 MCL 打开即见的 Director 页面） -->
         <article class="slide slide-pi is-active" data-slide aria-label={u.a11y.slide(1)}>
           <div class="slide-pi-photo" style={piTile}>
-            {pi.photo ? <img src={asset(pi.photo)} alt={t(pi.name, lang)} /> : <span aria-hidden="true">{initials(pi.name, lang)}</span>}
+            {pi.photo ? <Pic src={pi.photo} sizes="(max-width: 899px) 120px, 270px" alt={t(pi.name, lang)} /> : <span aria-hidden="true">{initials(pi.name, lang)}</span>}
           </div>
           <div class="slide-pi-copy">
             <p class="slide-eyebrow">{u.home.piSlideEyebrow}</p>
@@ -198,7 +198,7 @@ const lifeTeaser = life
                   <div class="slide-art slide-figure">
                     <figure>
                       <a href={asset(p!.figure)} target="_blank" rel="noopener" tabindex="-1">
-                        <img src={asset(p!.figure)} alt={t(p!.figure_caption, lang) || p!.title} loading="lazy" />
+                        <Pic src={p!.figure} sizes="(max-width: 760px) 100vw, 600px" alt={t(p!.figure_caption, lang) || p!.title} loading="lazy" />
                       </a>
                       <figcaption>
                         {t(p!.figure_caption, lang) ? `${t(p!.figure_caption, lang)} · ${u.home.figZoom}` : u.home.figCaption}
@@ -396,7 +396,7 @@ const lifeTeaser = life
         <div class="life-mosaic">
           {lifeTeaser.map((a: any, i: number) => (
             <a class="life-tile" href={`${href('life', lang)}${a.id ? `#${a.id}` : ''}`} data-reveal style={`--d:${i * 80}ms`}>
-              <img {...coverImage(a.coverSrc)} sizes={i === 0 ? '(max-width: 760px) 100vw, 640px' : '(max-width: 760px) 100vw, 420px'} alt={t(a.title, lang)} loading="lazy" />
+              <Pic src={a.coverSrc} original sizes={i === 0 ? '(max-width: 960px) calc(100vw - 32px), 620px' : '(max-width: 960px) 50vw, 300px'} alt={t(a.title, lang)} loading="lazy" />
               <span class="life-tile-cap">
                 <span class="life-tile-meta">
                   {t(a.tag, lang)}
@@ -429,3 +429,59 @@ const lifeTeaser = life
     </div>
   </section>
 </Base>
+
+<script>
+  // 首页轮播：论文结构图等到快轮到那一张时才下载。没有 is-near 的幻灯片不显示图片（见 refine.css），懒加载的图就不会下载。
+  // 图还没下载好时先藏起白色卡片（is-waiting），好了再浮现，不会出现空卡片
+  const slider = document.querySelector<HTMLElement>('[data-slider]');
+  if (slider) {
+    const slides = [...slider.querySelectorAll<HTMLElement>('[data-slide]')];
+    const interval = Number(slider.dataset.interval) || 7000;
+    const ahead = 3000; // 自动播放时，提前几毫秒下载下一张
+    let index = 0;
+    let timer = 0;
+
+    const near = (i: number) => {
+      const slide = slides[(i + slides.length) % slides.length];
+      if (slide.classList.contains('is-near')) return;
+      slide.classList.add('is-near');
+      const box = slide.querySelector('.slide-figure');
+      const img = box?.querySelector('img');
+      if (!box || !img || img.complete) return;
+      box.classList.add('is-waiting');
+      const done = () => box.classList.remove('is-waiting');
+      img.addEventListener('load', () => img.decode().then(done, done), { once: true });
+      img.addEventListener('error', done, { once: true });
+    };
+    const both = () => {
+      near(index - 1);
+      near(index + 1);
+    };
+    const arrive = (i: number) => {
+      index = i;
+      near(index);
+      if (slider.matches(':hover, :focus-within')) both(); // 有人在操作：接着点也不会空着
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => near(index + 1), Math.max(0, interval - ahead));
+    };
+    // main.ts 每次换页都会发出 slide:change
+    slider.addEventListener('slide:change', (e) => arrive((e as CustomEvent<number>).detail));
+    arrive(Math.max(0, slides.findIndex((s) => s.classList.contains('is-active'))));
+
+    // 鼠标移上来、用键盘操作或手指横着滑时，多半要翻页：先把旁边的准备好
+    slider.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && both());
+    slider.addEventListener('focusin', both);
+    slider.querySelectorAll<HTMLElement>('[data-dot]').forEach((d) => d.addEventListener('pointerenter', () => near(Number(d.dataset.dot))));
+    let x0 = 0;
+    let y0 = 0;
+    slider.addEventListener('touchstart', (e) => ([x0, y0] = [e.touches[0].clientX, e.touches[0].clientY]), { passive: true });
+    slider.addEventListener(
+      'touchmove',
+      (e) => {
+        const dx = e.touches[0].clientX - x0;
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.touches[0].clientY - y0)) near(index + (dx < 0 ? 1 : -1));
+      },
+      { passive: true },
+    );
+  }
+</script>
